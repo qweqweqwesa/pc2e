@@ -1,0 +1,86 @@
+import {useState, type ReactNode} from "react";
+import { itemMenuPosition } from "./Controls";
+import { Icon, type IconName } from "./Icon";
+export interface SidebarItem {
+  id: string;
+  title: string;
+  icon: IconName;
+  nested?: boolean;
+}
+export interface SidebarGroup {
+  title: string;
+  items: SidebarItem[];
+  action?: ReactNode;
+}
+export function SidebarCollections({
+  id,
+  label,
+  groups,
+  selected,
+  onSelect,
+  onItemContextMenu,
+  hasItemContextMenu,
+  canDropItem,
+  onItemDrop,
+}: {
+  id: string;
+  label: string;
+  groups: SidebarGroup[];
+  selected?: string;
+  onSelect: (id: string) => void;
+  onItemContextMenu?: (id: string) => void;
+  hasItemContextMenu?: (id: string) => boolean;
+  canDropItem?: (id: string, data: DataTransfer) => boolean;
+  onItemDrop?: (id: string, data: DataTransfer) => void;
+}) {
+  const [dropItem, setDropItem] = useState<string | null>(null);
+  return (
+    <nav className="module-subnav" id={id} aria-label={label}>
+      {groups.map((group) => (
+        <div
+          className="sidebar-collection-group"
+          role="group"
+          aria-label={group.title}
+          key={group.title}
+        >
+          <div className="sidebar-section-header">
+            <p className="sidebar-section-heading">{group.title}</p>
+            {group.action}
+          </div>
+          {group.items.map((item) => (
+            <button
+              key={item.id}
+              className={`nav-item subnav ${item.nested ? "nested-folder" : ""} ${selected === item.id ? "selected" : ""} ${dropItem === item.id ? "is-music-drop-target" : ""}`}
+              aria-current={selected === item.id ? "page" : undefined}
+              onClick={() => onSelect(item.id)}
+              onDragOver={event => {
+                if (!canDropItem?.(item.id, event.dataTransfer)) return;
+                event.preventDefault(); event.dataTransfer.dropEffect = "copy"; setDropItem(item.id);
+              }}
+              onDragLeave={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDropItem(null); }}
+              onDrop={event => {
+                setDropItem(null);
+                if (!canDropItem?.(item.id, event.dataTransfer)) return;
+                event.preventDefault(); onItemDrop?.(item.id, event.dataTransfer);
+              }}
+              onDragEnd={() => setDropItem(null)}
+              onKeyDown={onItemContextMenu && (!hasItemContextMenu || hasItemContextMenu(item.id)) ? (event) => {
+                if (itemMenuPosition(event)) onItemContextMenu(item.id);
+              } : undefined}
+              onContextMenu={
+                onItemContextMenu && (!hasItemContextMenu || hasItemContextMenu(item.id))
+                  ? (event) => {
+                      if (itemMenuPosition(event)) onItemContextMenu(item.id);
+                    }
+                  : undefined
+              }
+            >
+              <Icon name={item.icon} />
+              <span>{item.title}</span>
+            </button>
+          ))}
+        </div>
+      ))}
+    </nav>
+  );
+}

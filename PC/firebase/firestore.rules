@@ -1,0 +1,650 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validRecordId(recordId) {
+      return recordId.matches('^[A-Za-z0-9_-]{1,100}$');
+    }
+
+    function validRecordPart0(data, recordId) {
+      return validRecordId(recordId)
+        && data.keys().hasOnly([
+          'id','number','title','category','status','episodes','ova','oad','sp','dlc','date',
+          'addedAt','createdAt','updatedAt','wish','rating','comment','collections','tags','memo',
+          'lastViewedAt','repeatCount','deletedAt','purgedAt','mergedInto','deviceId','fingerprint',
+          'fieldUpdatedAt','removed'
+        ])
+        && data.id is string
+        && data.id == recordId
+        && data.number is int
+        && data.number > 0
+        && data.number <= 1000000000
+        && data.title is string;
+    }
+    function validRecordPart1(data, recordId) {
+      return data.title.size() <= 300
+        && data.category is string
+        && data.category in ['게임','애니','영화','만화','드라마','책','다큐','음악','기타']
+        && data.status is string
+        && data.status in ['','하차','진행중','클리어','유기','예정','보류']
+        && data.episodes is string
+        && data.episodes.size() <= 30
+        && data.ova is string;
+    }
+    function validRecordPart2(data, recordId) {
+      return data.ova.size() <= 30
+        && data.oad is string
+        && data.oad.size() <= 30
+        && data.sp is string
+        && data.sp.size() <= 30
+        && data.dlc is string
+        && data.dlc.size() <= 30
+        && data.date is string;
+    }
+    function validRecordPart3(data, recordId) {
+      return data.date.size() <= 60
+        && data.addedAt is number
+        && data.addedAt >= 0
+        && data.createdAt is number
+        && data.createdAt >= 0
+        && data.updatedAt is number
+        && data.updatedAt >= 0
+        && data.wish is bool;
+    }
+    function validRecordPart4(data, recordId) {
+      return data.rating is number
+        && data.rating >= 0
+        && data.rating <= 5
+        && data.comment is string
+        && data.comment.size() <= 2000
+        && data.collections is list
+        && data.collections.size() <= 20
+        && data.tags is list;
+    }
+    function validRecordPart5(data, recordId) {
+      return data.tags.size() <= 20
+        && data.memo is string
+        && data.memo.size() <= 30000
+        && data.lastViewedAt is number
+        && data.lastViewedAt >= 0
+        && data.repeatCount is int
+        && data.repeatCount >= 0
+        && data.deletedAt is number;
+    }
+    function validRecordPart6(data, recordId) {
+      return data.deletedAt >= 0
+        && data.purgedAt is number
+        && data.purgedAt >= 0
+        && data.mergedInto is string
+        && data.mergedInto.size() <= 100
+        && data.deviceId is string
+        && data.deviceId.size() <= 100
+        && data.fingerprint is string;
+    }
+    function validRecordPart7(data, recordId) {
+      return data.fingerprint.size() <= 700
+        && data.fieldUpdatedAt is map
+        && data.fieldUpdatedAt.keys().hasOnly([
+          'title','category','status','episodes','ova','oad','sp','dlc','date','addedAt','createdAt','updatedAt','wish','rating','comment',
+          'collections','tags','memo','lastViewedAt','repeatCount','deletedAt','purgedAt','mergedInto'
+        ])
+        && data.fieldUpdatedAt.keys().hasAll([
+          'title','category','status','episodes','ova','oad','sp','dlc','date','wish','rating','comment',
+          'collections','tags','memo','lastViewedAt','repeatCount','deletedAt','purgedAt','mergedInto'
+        ])
+        && data.fieldUpdatedAt.title is number
+        && data.fieldUpdatedAt.title >= 0
+        && data.fieldUpdatedAt.category is number
+        && data.fieldUpdatedAt.category >= 0;
+    }
+    function validRecordPart8(data, recordId) {
+      return data.fieldUpdatedAt.status is number
+        && data.fieldUpdatedAt.status >= 0
+        && data.fieldUpdatedAt.episodes is number
+        && data.fieldUpdatedAt.episodes >= 0
+        && data.fieldUpdatedAt.ova is number
+        && data.fieldUpdatedAt.ova >= 0
+        && data.fieldUpdatedAt.oad is number
+        && data.fieldUpdatedAt.oad >= 0;
+    }
+    function validRecordPart9(data, recordId) {
+      return data.fieldUpdatedAt.sp is number
+        && data.fieldUpdatedAt.sp >= 0
+        && data.fieldUpdatedAt.dlc is number
+        && data.fieldUpdatedAt.dlc >= 0
+        && data.fieldUpdatedAt.date is number
+        && data.fieldUpdatedAt.date >= 0
+        && data.fieldUpdatedAt.wish is number
+        && data.fieldUpdatedAt.wish >= 0;
+    }
+    function validRecordPart10(data, recordId) {
+      return data.fieldUpdatedAt.rating is number
+        && data.fieldUpdatedAt.rating >= 0
+        && data.fieldUpdatedAt.comment is number
+        && data.fieldUpdatedAt.comment >= 0
+        && data.fieldUpdatedAt.collections is number
+        && data.fieldUpdatedAt.collections >= 0
+        && data.fieldUpdatedAt.tags is number
+        && data.fieldUpdatedAt.tags >= 0;
+    }
+    function validRecordPart11(data, recordId) {
+      return data.fieldUpdatedAt.memo is number
+        && data.fieldUpdatedAt.memo >= 0
+        && data.fieldUpdatedAt.lastViewedAt is number
+        && data.fieldUpdatedAt.lastViewedAt >= 0
+        && data.fieldUpdatedAt.repeatCount is number
+        && data.fieldUpdatedAt.repeatCount >= 0
+        && data.fieldUpdatedAt.deletedAt is number
+        && data.fieldUpdatedAt.deletedAt >= 0;
+    }
+    function validRecordPart12(data, recordId) {
+      return data.fieldUpdatedAt.purgedAt is number
+        && data.fieldUpdatedAt.purgedAt >= 0
+        && data.fieldUpdatedAt.mergedInto is number
+        && data.fieldUpdatedAt.mergedInto >= 0
+        && (!data.keys().hasAny(['removed']) || data.removed is bool);
+    }
+    function validRecord(data, recordId) {
+      return validRecordPart0(data, recordId) && validRecordPart1(data, recordId) && validRecordPart2(data, recordId) && validRecordPart3(data, recordId) && validRecordPart4(data, recordId) && validRecordPart5(data, recordId) && validRecordPart6(data, recordId) && validRecordPart7(data, recordId) && validRecordPart8(data, recordId) && validRecordPart9(data, recordId) && validRecordPart10(data, recordId) && validRecordPart11(data, recordId) && validRecordPart12(data, recordId);
+    }
+
+    function validNotePart0(data, noteId) {
+      return noteId.matches('^[A-Za-z0-9_-]{1,100}$')
+        && data.keys().hasOnly([
+          'id','title','html','body','tags','pinned','folderId','linkedRecordId','linkedRecordNumber',
+          'createdAt','updatedAt','deletedAt','purgedAt','revision','baseRevision','baseHtml','revisionId','baseRevisionId','seenRevisionIds','deviceId','fieldUpdatedAt','conflicts'
+        ])
+        && data.id is string
+        && data.id == noteId
+        && data.title is string
+        && data.title.size() <= 300
+        && data.html is string
+        && data.html.size() <= 120000;
+    }
+    function validNotePart1(data, noteId) {
+      return (!data.keys().hasAny(['body']) || (data.body is string && data.body.size() <= 120000))
+        && data.baseHtml is string
+        && data.baseHtml.size() <= 120000
+        && data.revisionId is string
+        && data.revisionId.size() > 0
+        && data.revisionId.size() <= 100
+        && data.baseRevisionId is string
+        && data.baseRevisionId.size() <= 100;
+    }
+    function validNotePart2(data, noteId) {
+      return data.seenRevisionIds is list
+        && data.seenRevisionIds.size() <= 30
+        && data.tags is list
+        && data.tags.size() <= 20
+        && data.pinned is bool
+        && data.folderId is string
+        && data.folderId.size() <= 80
+        && (!data.keys().hasAny(['linkedRecordId']) || (data.linkedRecordId is string && data.linkedRecordId.size() <= 100));
+    }
+    function validNotePart3(data, noteId) {
+      return data.linkedRecordNumber is int
+        && data.linkedRecordNumber >= 0
+        && data.createdAt is number
+        && data.createdAt >= 0
+        && data.updatedAt is number
+        && data.updatedAt >= 0
+        && data.revision is int
+        && data.revision >= 1;
+    }
+    function validNotePart4(data, noteId) {
+      return data.baseRevision is int
+        && data.baseRevision >= 0
+        && data.deletedAt is number
+        && data.deletedAt >= 0
+        && data.purgedAt is number
+        && data.purgedAt >= 0
+        && data.deviceId is string
+        && data.deviceId.size() <= 100;
+    }
+    function validNotePart5(data, noteId) {
+      return data.fieldUpdatedAt is map
+        && data.fieldUpdatedAt.keys().hasOnly(['content','title','tags','pinned','folderId','linkedRecordId','linkedRecordNumber','deletedAt','purgedAt'])
+        && data.fieldUpdatedAt.keys().hasAll(['content','title','tags','pinned','folderId','linkedRecordId','linkedRecordNumber','deletedAt','purgedAt'])
+        && data.fieldUpdatedAt.content is number
+        && data.fieldUpdatedAt.content >= 0
+        && data.fieldUpdatedAt.title is number
+        && data.fieldUpdatedAt.title >= 0
+        && data.fieldUpdatedAt.tags is number;
+    }
+    function validNotePart6(data, noteId) {
+      return data.fieldUpdatedAt.tags >= 0
+        && data.fieldUpdatedAt.pinned is number
+        && data.fieldUpdatedAt.pinned >= 0
+        && data.fieldUpdatedAt.folderId is number
+        && data.fieldUpdatedAt.folderId >= 0
+        && data.fieldUpdatedAt.linkedRecordId is number
+        && data.fieldUpdatedAt.linkedRecordId >= 0
+        && data.fieldUpdatedAt.linkedRecordNumber is number;
+    }
+    function validNotePart7(data, noteId) {
+      return data.fieldUpdatedAt.linkedRecordNumber >= 0
+        && data.fieldUpdatedAt.deletedAt is number
+        && data.fieldUpdatedAt.deletedAt >= 0
+        && data.fieldUpdatedAt.purgedAt is number
+        && data.fieldUpdatedAt.purgedAt >= 0
+        && (!data.keys().hasAny(['conflicts']) || (data.conflicts is list && data.conflicts.size() <= 20));
+    }
+    function validNote(data, noteId) {
+      return validNotePart0(data, noteId) && validNotePart1(data, noteId) && validNotePart2(data, noteId) && validNotePart3(data, noteId) && validNotePart4(data, noteId) && validNotePart5(data, noteId) && validNotePart6(data, noteId) && validNotePart7(data, noteId);
+    }
+
+    function validFolderPart0(data, folderId) {
+      return folderId.matches('^[A-Za-z0-9_-]{1,80}$')
+        && data.keys().hasOnly(['id','name','createdAt','updatedAt'])
+        && data.id is string
+        && data.id == folderId
+        && data.name is string
+        && data.name.size() <= 40
+        && data.createdAt is number
+        && data.createdAt >= 0;
+    }
+    function validFolderPart1(data, folderId) {
+      return data.updatedAt is number
+        && data.updatedAt >= 0;
+    }
+    function validFolder(data, folderId) {
+      return validFolderPart0(data, folderId) && validFolderPart1(data, folderId);
+    }
+
+
+    function validCalendarEventPart0(data, eventId) {
+      return eventId.matches('^[A-Za-z0-9_-]{1,100}$')
+        && data.keys().hasOnly([
+          'id','title','start','end','allDay','timeZone','calendar','color','location','description',
+          'linkedRecordId','linkedNoteId','reminders','recurrence','taskStatus','priority','completedAt',
+          'createdAt','updatedAt','deletedAt','purgedAt','deviceId','fieldUpdatedAt',
+          'revisionId','baseRevisionId','seenRevisionIds','baseSnapshot','conflicts'
+        ])
+        && data.id is string
+        && data.id == eventId
+        && data.title is string
+        && data.title.size() > 0
+        && data.title.size() <= 300
+        && data.start is number;
+    }
+    function validCalendarEventPart1(data, eventId) {
+      return data.start >= 0
+        && data.end is number
+        && data.end >= data.start
+        && data.allDay is bool
+        && data.timeZone is string
+        && data.timeZone.size() <= 80
+        && data.calendar is string
+        && data.calendar.size() <= 60;
+    }
+    function validCalendarEventPart2(data, eventId) {
+      return data.color is string
+        && data.color.size() <= 20
+        && data.location is string
+        && data.location.size() <= 500
+        && data.description is string
+        && data.description.size() <= 8000
+        && data.linkedRecordId is string
+        && data.linkedRecordId.size() <= 100;
+    }
+    function validCalendarEventPart3(data, eventId) {
+      return data.linkedNoteId is string
+        && data.linkedNoteId.size() <= 100
+        && data.reminders is list
+        && data.reminders.size() <= 8
+        && data.recurrence is map
+        && data.recurrence.keys().hasOnly(['freq','interval','weekdays','until','count','exdates','rdates','exceptions'])
+        && data.recurrence.freq is string
+        && data.recurrence.freq in ['none','daily','weekly','monthly','yearly'];
+    }
+    function validCalendarEventPart4(data, eventId) {
+      return data.recurrence.interval is int
+        && data.recurrence.interval >= 1
+        && data.recurrence.interval <= 365
+        && data.recurrence.weekdays is list
+        && data.recurrence.weekdays.size() <= 7
+        && data.recurrence.until is number
+        && data.recurrence.until >= 0
+        && data.recurrence.count is int;
+    }
+    function validCalendarEventPart5(data, eventId) {
+      return data.recurrence.count >= 0
+        && data.recurrence.count <= 10000
+        && data.recurrence.exdates is list
+        && data.recurrence.exdates.size() <= 500
+        && data.recurrence.rdates is list
+        && data.recurrence.rdates.size() <= 500
+        && data.recurrence.exceptions is map
+        && data.recurrence.exceptions.size() <= 500;
+    }
+    function validCalendarEventPart6(data, eventId) {
+      return data.taskStatus is string
+        && data.taskStatus in ['todo','done']
+        && data.priority is int
+        && data.priority >= 0
+        && data.priority <= 3
+        && data.completedAt is number
+        && data.completedAt >= 0
+        && data.createdAt is number;
+    }
+    function validCalendarEventPart7(data, eventId) {
+      return data.createdAt >= 0
+        && data.updatedAt is number
+        && data.updatedAt >= 0
+        && data.deletedAt is number
+        && data.deletedAt >= 0
+        && data.purgedAt is number
+        && data.purgedAt >= 0
+        && data.deviceId is string;
+    }
+    function validCalendarEventPart8(data, eventId) {
+      return data.deviceId.size() <= 100
+        && data.revisionId is string
+        && data.revisionId.size() <= 100
+        && data.baseRevisionId is string
+        && data.baseRevisionId.size() <= 100
+        && data.seenRevisionIds is list
+        && data.seenRevisionIds.size() <= 30
+        && data.baseSnapshot is map;
+    }
+    function validCalendarEventPart9(data, eventId) {
+      return data.conflicts is list
+        && data.conflicts.size() <= 30
+        && data.fieldUpdatedAt is map
+        && data.fieldUpdatedAt.keys().hasOnly([
+          'title','start','end','allDay','timeZone','calendar','color','location','description',
+          'linkedRecordId','linkedNoteId','reminders','recurrence','taskStatus','priority','completedAt','deletedAt','purgedAt'
+        ])
+        && data.fieldUpdatedAt.keys().hasAll([
+          'title','start','end','allDay','timeZone','calendar','color','location','description',
+          'linkedRecordId','linkedNoteId','reminders','recurrence','taskStatus','priority','completedAt','deletedAt','purgedAt'
+        ]);
+    }
+    function validCalendarEvent(data, eventId) {
+      return validCalendarEventPart0(data, eventId) && validCalendarEventPart1(data, eventId) && validCalendarEventPart2(data, eventId) && validCalendarEventPart3(data, eventId) && validCalendarEventPart4(data, eventId) && validCalendarEventPart5(data, eventId) && validCalendarEventPart6(data, eventId) && validCalendarEventPart7(data, eventId) && validCalendarEventPart8(data, eventId) && validCalendarEventPart9(data, eventId);
+    }
+
+    function validNoteAttachmentPart0(data, attachmentId) {
+      return attachmentId.matches('^[A-Za-z0-9_-]{1,80}$')
+        && data.keys().hasOnly([
+          'id','noteId','name','mimeType','width','height','size','dataUrl',
+          'createdAt','updatedAt','deletedAt','deviceId'
+        ])
+        && data.id is string
+        && data.id == attachmentId
+        && data.noteId is string
+        && data.noteId.matches('^[A-Za-z0-9_-]{1,80}$')
+        && data.name is string
+        && data.name.size() <= 180;
+    }
+    function validNoteAttachmentPart1(data, attachmentId) {
+      return data.mimeType is string
+        && data.mimeType in ['image/jpeg','image/png','image/webp']
+        && data.width is int
+        && data.width >= 0
+        && data.width <= 6000
+        && data.height is int
+        && data.height >= 0
+        && data.height <= 6000;
+    }
+    function validNoteAttachmentPart2(data, attachmentId) {
+      return data.size is int
+        && data.size >= 0
+        && data.size <= 400000
+        && data.dataUrl is string
+        && data.dataUrl.size() <= 560000
+        && data.createdAt is number
+        && data.createdAt >= 0
+        && data.updatedAt is number;
+    }
+    function validNoteAttachmentPart3(data, attachmentId) {
+      return data.updatedAt >= 0
+        && data.deletedAt is number
+        && data.deletedAt >= 0
+        && data.deviceId is string
+        && data.deviceId.size() <= 100;
+    }
+    function validNoteAttachment(data, attachmentId) {
+      return validNoteAttachmentPart0(data, attachmentId) && validNoteAttachmentPart1(data, attachmentId) && validNoteAttachmentPart2(data, attachmentId) && validNoteAttachmentPart3(data, attachmentId);
+    }
+
+    function validMetaPart0(data) {
+      return data.keys().hasOnly([
+          'settings','recentViews','activity','localDirtyAt','initialized','schemaVersion','clientUpdatedAt','serverUpdatedAt'
+        ])
+        && data.settings is map
+        && data.recentViews is list
+        && data.recentViews.size() <= 30
+        && data.activity is list
+        && data.activity.size() <= 500
+        && data.localDirtyAt is number
+        && data.initialized is bool;
+    }
+    function validMetaPart1(data) {
+      return data.schemaVersion is int
+        && data.schemaVersion == 12
+        && data.clientUpdatedAt is number;
+    }
+    function validMeta(data) {
+      return validMetaPart0(data) && validMetaPart1(data);
+    }
+
+    match /users/{userId}/recordOverrides/{recordId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId) && validRecord(request.resource.data, recordId);
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/notes/{noteId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId) && validNote(request.resource.data, noteId);
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/noteAttachments/{attachmentId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId) && validNoteAttachment(request.resource.data, attachmentId);
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/noteConflicts/{conflictDocId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && conflictDocId.matches('^[A-Za-z0-9_-]{1,220}$')
+        && request.resource.data.keys().hasOnly([
+          'id','noteId','conflictId','createdAt','baseHtml','localHtml','remoteHtml',
+          'localDeletedAt','remoteDeletedAt','localPurgedAt','remotePurgedAt',
+          'localRevision','remoteRevision','localRevisionId','remoteRevisionId','localDeviceId','remoteDeviceId'
+        ])
+        && request.resource.data.id is string
+        && request.resource.data.id == conflictDocId
+        && request.resource.data.noteId is string && request.resource.data.noteId.size() <= 100
+        && request.resource.data.conflictId is string && request.resource.data.conflictId.size() <= 100
+        && request.resource.data.createdAt is number && request.resource.data.createdAt >= 0
+        && request.resource.data.baseHtml is string && request.resource.data.baseHtml.size() <= 80000
+        && request.resource.data.localHtml is string && request.resource.data.localHtml.size() <= 80000
+        && request.resource.data.remoteHtml is string && request.resource.data.remoteHtml.size() <= 80000
+        && request.resource.data.localDeletedAt is number && request.resource.data.localDeletedAt >= 0
+        && request.resource.data.remoteDeletedAt is number && request.resource.data.remoteDeletedAt >= 0
+        && request.resource.data.localPurgedAt is number && request.resource.data.localPurgedAt >= 0
+        && request.resource.data.remotePurgedAt is number && request.resource.data.remotePurgedAt >= 0
+        && request.resource.data.localRevision is int && request.resource.data.localRevision >= 0
+        && request.resource.data.remoteRevision is int && request.resource.data.remoteRevision >= 0
+        && request.resource.data.localRevisionId is string && request.resource.data.localRevisionId.size() <= 100
+        && request.resource.data.remoteRevisionId is string && request.resource.data.remoteRevisionId.size() <= 100
+        && request.resource.data.localDeviceId is string && request.resource.data.localDeviceId.size() <= 100
+        && request.resource.data.remoteDeviceId is string && request.resource.data.remoteDeviceId.size() <= 100;
+      allow delete: if isOwner(userId);
+    }
+
+
+    match /users/{userId}/calendarEvents/{eventId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId) && validCalendarEvent(request.resource.data, eventId);
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/pushTokens/{tokenId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && tokenId.matches('^[A-Fa-f0-9]{64}$')
+        && request.resource.data.keys().hasOnly(['id','token','createdAt','updatedAt','userAgent','platform'])
+        && request.resource.data.id is string && request.resource.data.id == tokenId
+        && request.resource.data.token is string && request.resource.data.token.size() <= 4096
+        && request.resource.data.createdAt is number && request.resource.data.createdAt >= 0
+        && request.resource.data.updatedAt is number && request.resource.data.updatedAt >= 0;
+    }
+
+    match /users/{userId}/reminderJobs/{jobId} {
+      allow read: if isOwner(userId);
+      allow write: if false;
+    }
+
+    match /users/{userId}/noteFolders/{folderId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId) && validFolder(request.resource.data, folderId);
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/meta/{metaId} {
+      allow read: if isOwner(userId) && metaId == 'main';
+      allow create, update: if isOwner(userId) && metaId == 'main' && validMeta(request.resource.data);
+      allow delete: if false;
+    }
+
+    // 최근 5개 클라우드 백업. 원본 데이터와 동일하게 사용자 UID 아래에만 접근 허용합니다.
+    match /users/{userId}/backups/{backupId} {
+      allow read, create, update, delete: if isOwner(userId)
+        && backupId.matches('^[A-Za-z0-9_-]{1,100}$');
+
+      match /{document=**} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+
+    // Spark-plan browser relay for Windows/iPhone local shells.
+    // The local shell first signs in anonymously and owns exactly one random transfer document.
+    // A Google-authenticated Hosting page may approve that document only when it knows the
+    // 256-bit random document id. list is always denied. OAuth credentials are AES-GCM encrypted
+    // client-side before they are written to Firestore.
+    function isAnonymous() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+
+    function isGoogleUser() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+
+    match /loginTransfers/{transferId} {
+      allow create: if isAnonymous()
+        && transferId.matches('^[A-Za-z0-9_-]{43}$')
+        && request.resource.data.keys().hasOnly(['version','state','requesterUid','createdAt','expiresAt'])
+        && request.resource.data.version == 1
+        && request.resource.data.state == 'pending'
+        && request.resource.data.requesterUid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt > request.time
+        && request.resource.data.expiresAt < request.time + duration.value(15, 'm');
+
+      allow get: if resource.data.expiresAt > request.time && (
+        (isAnonymous() && resource.data.requesterUid == request.auth.uid)
+        || isGoogleUser()
+      );
+      allow list: if false;
+
+      allow update: if isGoogleUser()
+        && resource.data.state == 'pending'
+        && resource.data.expiresAt > request.time
+        && request.resource.data.keys().hasOnly([
+          'version','state','requesterUid','createdAt','expiresAt',
+          'uid','provider','encryptedCredential','iv','approvedAt'
+        ])
+        && request.resource.data.version == resource.data.version
+        && request.resource.data.requesterUid == resource.data.requesterUid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.expiresAt == resource.data.expiresAt
+        && request.resource.data.state == 'approved'
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.provider == 'google.com'
+        && request.resource.data.encryptedCredential is string
+        && request.resource.data.encryptedCredential.size() > 20
+        && request.resource.data.encryptedCredential.size() <= 16000
+        && request.resource.data.iv is string
+        && request.resource.data.iv.size() >= 16
+        && request.resource.data.iv.size() <= 64
+        && request.resource.data.approvedAt == request.time;
+
+      allow delete: if
+        (isAnonymous() && resource.data.requesterUid == request.auth.uid)
+        || (isGoogleUser() && resource.data.uid == request.auth.uid);
+    }
+
+    // Fresh Tauri v2 records; no legacy import or schema conversion.
+    match /users/{userId}/musicBridge/{slot} {
+      allow read, delete: if isOwner(userId);
+      // Only allow cleanup of legacy cloud queues.
+    }
+    match /users/{userId}/desktopV2Files/{partId} {
+      function validFilePart(data) {
+        return data.schemaVersion == 1 && data.fileId is string
+          && data.fileId.matches('^[a-f0-9-]{36}$')
+          && data.sha256 is string && data.sha256.matches('^[a-f0-9]{64}$')
+          && (
+            (data.kind == 'manifest'
+              && data.keys().hasOnly(['schemaVersion','kind','fileId','owner','fileName','size','sha256','chunkCount'])
+              && partId == data.fileId + '_manifest'
+              && data.owner == 'account:' + userId
+              && data.fileName is string && data.fileName.matches('^[a-f0-9-]{36}\\.[a-z0-9]{1,12}$')
+              && data.size is int && data.size >= 0 && data.size <= 52428800
+              && data.chunkCount is int && data.chunkCount >= 0 && data.chunkCount <= 267
+              && data.chunkCount * 196608 >= data.size
+              && (data.chunkCount == 0 ? data.size == 0 : (data.chunkCount - 1) * 196608 < data.size))
+            || (data.kind == 'chunk'
+              && data.keys().hasOnly(['schemaVersion','kind','fileId','index','sha256','data'])
+              && partId.matches('^' + data.fileId + '_part_[0-9]{4}$')
+              && data.index is int && data.index >= 0 && data.index < 267
+              && data.data is string && data.data.size() <= 262144)
+          );
+      }
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && validFilePart(request.resource.data);
+      allow update: if isOwner(userId) && request.resource.data == resource.data;
+      allow delete: if isOwner(userId);
+    }
+    match /users/{userId}/desktopV2/{recordId} {
+      function validDesktopPart0(data) {
+      return data.keys().hasOnly(['schemaVersion','kind','id','version','deleted','payload','updatedAt'])
+        && data.keys().hasAll(['schemaVersion','kind','id','version','deleted','payload','updatedAt'])
+        && data.schemaVersion == 2
+        && data.kind in ['note','event','journal','bookmark','note_folder','note_settings']
+        && data.id is string
+        && data.id.matches('^[A-Za-z0-9_-]{1,100}$')
+        && recordId == data.kind + '_' + data.id
+        && data.version is string;
+    }
+    function validDesktopPart1(data) {
+      return data.version.matches('^[A-Fa-f0-9-]{36}$')
+        && data.deleted is bool
+        && data.payload is string
+        && data.payload.size() <= 700000
+        && data.updatedAt == request.time;
+    }
+    function validDesktop(data) {
+      return validDesktopPart0(data) && validDesktopPart1(data);
+    }
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && validDesktop(request.resource.data);
+      allow update: if isOwner(userId) && validDesktop(request.resource.data)
+        && request.resource.data.version != resource.data.version;
+      allow delete: if isOwner(userId);
+    }
+
+  }
+}
