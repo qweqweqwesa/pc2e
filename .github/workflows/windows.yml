@@ -1,98 +1,98 @@
-name: Archive Windows Installer
-on:
-  workflow_dispatch:
-permissions:
-  contents: read
-concurrency:
-  group: archive-windows-${{ github.ref }}
-  cancel-in-progress: true
-jobs:
-  installer:
-    runs-on: windows-2025
-    timeout-minutes: 120
-    env:
-      VITE_ARCHIVE_RUN: ${{ github.run_number }}
-      VITE_ARCHIVE_WORKFLOW: https://github.com/${{ github.repository }}/actions/workflows/windows.yml
-      CARGO_INCREMENTAL: '0'
-      CARGO_NET_RETRY: '5'
-      CARGO_HTTP_TIMEOUT: '120'
-      NPM_CONFIG_FETCH_RETRIES: '5'
-      NPM_CONFIG_FETCH_RETRY_MINTIMEOUT: '10000'
-      NODE_OPTIONS: '--max-old-space-size=6144'
-      CARGO_BUILD_JOBS: '2'
-      CARGO_PROFILE_RELEASE_DEBUG: '0'
-    defaults:
-      run:
-        working-directory: PC
-        shell: pwsh
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          fetch-depth: 1
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-          cache: npm
-          cache-dependency-path: PC/package-lock.json
-      - name: Select Rust MSVC
-        run: |
-          rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          rustup default stable-x86_64-pc-windows-msvc
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          "CARGO_TARGET_DIR=$PWD\src-tauri\target" >> $env:GITHUB_ENV
-          "COMPILER=$(rustc --version | ForEach-Object { ($_ -split ' ')[1] })" >> $env:GITHUB_ENV
-      - uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/registry/index
-            ~/.cargo/registry/cache
-            ~/.cargo/git/db
-            PC/src-tauri/target/release/deps
-            PC/src-tauri/target/release/build
-            PC/src-tauri/target/release/.fingerprint
-          key: archive-registry-v2-${{ env.COMPILER }}-${{ hashFiles('PC/src-tauri/Cargo.lock', 'PC/**/Cargo.toml') }}-${{ github.sha }}
-          restore-keys: |
-            archive-registry-v2-${{ env.COMPILER }}-${{ hashFiles('PC/src-tauri/Cargo.lock', 'PC/**/Cargo.toml') }}-
-      - name: Install frontend dependencies
-        run: npm ci --no-audit --no-fund
+name: Archive Windows Installer
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: archive-windows-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  installer:
+    runs-on: windows-2025
+    timeout-minutes: 120
+    env:
+      VITE_ARCHIVE_RUN: ${{ github.run_number }}
+      VITE_ARCHIVE_WORKFLOW: https://github.com/${{ github.repository }}/actions/workflows/windows.yml
+      CARGO_INCREMENTAL: '0'
+      CARGO_NET_RETRY: '5'
+      CARGO_HTTP_TIMEOUT: '120'
+      NPM_CONFIG_FETCH_RETRIES: '5'
+      NPM_CONFIG_FETCH_RETRY_MINTIMEOUT: '10000'
+      NODE_OPTIONS: '--max-old-space-size=6144'
+      CARGO_BUILD_JOBS: '2'
+      CARGO_PROFILE_RELEASE_DEBUG: '0'
+    defaults:
+      run:
+        working-directory: PC
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: PC/package-lock.json
+      - name: Select Rust MSVC
+        run: |
+          rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          rustup default stable-x86_64-pc-windows-msvc
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "CARGO_TARGET_DIR=$PWD\src-tauri\target" >> $env:GITHUB_ENV
+          "COMPILER=$(rustc --version | ForEach-Object { ($_ -split ' ')[1] })" >> $env:GITHUB_ENV
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            PC/src-tauri/target/release/deps
+            PC/src-tauri/target/release/build
+            PC/src-tauri/target/release/.fingerprint
+          key: archive-registry-v2-${{ env.COMPILER }}-${{ hashFiles('PC/src-tauri/Cargo.lock', 'PC/**/Cargo.toml') }}-${{ github.sha }}
+          restore-keys: |
+            archive-registry-v2-${{ env.COMPILER }}-${{ hashFiles('PC/src-tauri/Cargo.lock', 'PC/**/Cargo.toml') }}-
+      - name: Install frontend dependencies
+        run: npm ci --no-audit --no-fund
       - name: Restore Windows client registration
         env:
           ARCHIVE_WINDOWS_FIREBASE_BASE64: ${{ secrets.ARCHIVE_WINDOWS_FIREBASE_BASE64 }}
           ARCHIVE_WINDOWS_OAUTH_BASE64: ${{ secrets.ARCHIVE_WINDOWS_OAUTH_BASE64 }}
         run: node scripts/restore-config.mjs
-      - name: Check bundled OCR models and worker
-        run: node scripts/check-ocr.mjs
-      - name: Run regression tests
-        run: node --test --test-concurrency=3 tests/*.test.mjs
-      - name: Fetch locked Windows dependencies
-        run: cargo fetch --locked --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-msvc
-      - name: Compile Archive
-        run: npm run desktop:build
-      - name: Create user installer and checksum
-        run: ./installer/create-installer.ps1
-      - name: Verify Windows installer and payload
-        run: |
-          $ErrorActionPreference = 'Stop'
-          foreach ($pair in @(
-            @{Binary='src-tauri/target/release/archive-desktop.exe'; Hash='installer/app.sha256'},
-            @{Binary='installer-output/ArchiveSetup.exe'; Hash='installer-output/ArchiveSetup.sha256'}
-          )) {
-            $expected = (Get-Content -LiteralPath $pair.Hash -Raw).Trim()
-            $actual = (Get-FileHash -LiteralPath $pair.Binary -Algorithm SHA256).Hash
-            if ($actual -ne $expected) { throw "Checksum mismatch for $($pair.Binary)" }
-          }
-          $assembly = [Reflection.Assembly]::LoadFile((Resolve-Path 'installer-output/ArchiveSetup.exe').Path)
-          foreach ($name in 'Archive.payload','Archive.hash','Archive.manager') {
-            if ($name -notin $assembly.GetManifestResourceNames()) { throw "Missing $name" }
-          }
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Archive-Windows-Setup-${{ github.run_number }}
-          path: |
-            PC/installer-output/ArchiveSetup.exe
-            PC/installer-output/ArchiveSetup.sha256
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 6
+      - name: Check bundled OCR models and worker
+        run: node scripts/check-ocr.mjs
+      - name: Run regression tests
+        run: node --test --test-concurrency=3 tests/*.test.mjs
+      - name: Fetch locked Windows dependencies
+        run: cargo fetch --locked --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-msvc
+      - name: Compile Archive
+        run: npm run desktop:build
+      - name: Create user installer and checksum
+        run: ./installer/create-installer.ps1
+      - name: Verify Windows installer and payload
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($pair in @(
+            @{Binary='src-tauri/target/release/archive-desktop.exe'; Hash='installer/app.sha256'},
+            @{Binary='installer-output/ArchiveSetup.exe'; Hash='installer-output/ArchiveSetup.sha256'}
+          )) {
+            $expected = (Get-Content -LiteralPath $pair.Hash -Raw).Trim()
+            $actual = (Get-FileHash -LiteralPath $pair.Binary -Algorithm SHA256).Hash
+            if ($actual -ne $expected) { throw "Checksum mismatch for $($pair.Binary)" }
+          }
+          $assembly = [Reflection.Assembly]::LoadFile((Resolve-Path 'installer-output/ArchiveSetup.exe').Path)
+          foreach ($name in 'Archive.payload','Archive.hash','Archive.manager') {
+            if ($name -notin $assembly.GetManifestResourceNames()) { throw "Missing $name" }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Archive-Windows-Setup-${{ github.run_number }}
+          path: |
+            PC/installer-output/ArchiveSetup.exe
+            PC/installer-output/ArchiveSetup.sha256
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
