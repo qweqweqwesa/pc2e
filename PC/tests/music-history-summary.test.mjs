@@ -15,11 +15,11 @@ test('SQLite aggregate plus legacy fallback exactly matches the original JS pars
  records.push(...['November 3, 2026','2026-01-02T12:00:00+09:00','nonsense','2026-02-30T00:00:00.000Z'].map((playedAt,i)=>({id:'old'+i,trackId:'song0',playedAt})),{id:'number',trackId:3,playedAt:'2026-11-01T00:00:00.000Z'},{id:'special',trackId:'__proto__',playedAt:'2026-11-01T00:00:00.000Z'},{id:'player-state-v1',recordType:'playback_state',playback:{position:12}});
  const python=String.raw`import sys,json,re,sqlite3
 from pathlib import Path
-records=json.load(sys.stdin);source=Path('crates/archive-core/src/lib.rs').read_text()
+records=json.load(sys.stdin.buffer);source=Path('crates/archive-core/src/lib.rs').read_text(encoding="utf-8")
 canonical=re.search(r'const MUSIC_HISTORY_CANONICAL:&str = "([^"]+)";',source).group(1)
 queries=re.findall(r'let query=format!\("([^"]+)"\);',source)
 queries=[q.replace('{canonical}',canonical) for q in queries[:2]]
-db=sqlite3.connect(':memory:');db.executescript(Path('crates/archive-core/src/schema.sql').read_text())
+db=sqlite3.connect(':memory:');db.executescript(Path('crates/archive-core/src/schema.sql').read_text(encoding="utf-8"))
 for item in records:db.execute('INSERT INTO records(scope,kind,id,data,revision,local_version) VALUES(?,?,?,?,?,?)',('shared','play_history',item['id'],json.dumps(item),1,'version'))
 before=list(db.iterdump());stats={key:{'count':count,'lastPlayed':last} for key,count,last in db.execute(queries[0],('shared',))};legacy=[{'id':id,'data':json.loads(data),'revision':revision} for id,data,revision in db.execute(queries[1],('shared',))]
 assert before==list(db.iterdump());print(json.dumps({'statistics':stats,'legacy':legacy}))`;

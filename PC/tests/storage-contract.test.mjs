@@ -48,7 +48,7 @@ test("resolved dependency edge selects the expected core API version and exact l
     path.join(root, "crates", "archive-core", "Cargo.lock"),
     "utf8",
   );
-  assert.ok(lock.includes('name = "archive-core"\nversion = "0.2.0"'));
+  assert.ok(lock.replace(/\r\n/g, '\n').includes('name = "archive-core"\nversion = "0.2.0"'));
 });
 test("old versions, wrong paths, missing features and misleading same-named unused packages fail before compilation", () => {
   for (const mutate of [
