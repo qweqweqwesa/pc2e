@@ -1,0 +1,14 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "ipod-player",
+  "description": "Local iPod screen: event subscription and window close only. No file or authentication plugins.",
+  "webviews": [
+    "ipod-player"
+  ],
+  "permissions": [
+    "core:default",
+    "core:window:allow-close",
+    "core:window:allow-set-focus",
+    "core:window:allow-start-dragging"
+  ]
+}

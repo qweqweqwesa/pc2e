@@ -1,0 +1,1134 @@
+/* Measured values reference apple-kit-measurements.json. Application-derived
+   scales/spacing are named separately; they are not undocumented Apple constants. */
+:root {
+  --ui-symbol-slot: 16px;
+  --ui-symbol-font: 13px;
+  --ui-symbol-weight: 500;
+  --ui-symbol-artwork-slot: 32px;
+  --ui-symbol-artwork-font: 26px;
+  --ui-symbol-empty-slot: 48px;
+  --ui-symbol-empty-font: 39px;
+  --ui-control-regular: var(--mac-toolbar-control);
+  --ui-control-compact: 28px;
+  --ui-control-inset: var(--mac-toolbar-inset);
+  --ui-control-gap: var(--mac-toolbar-button-gap);
+  --ui-field-height: var(--ui-control-compact);
+  --ui-field-radius: 6px;
+  --ui-body-size: var(--mac-sidebar-font);
+  --ui-caption-size: 12px;
+  --ui-title-size: 23px;
+  --ui-weight-regular: 400;
+  --ui-weight-medium: 500;
+  --ui-weight-semibold: 600;
+  --ui-space-unit: var(--mac-toolbar-inset);
+  --ui-space-sm: calc(var(--ui-space-unit) * 2);
+  --ui-space-md: calc(var(--ui-space-unit) * 3);
+  --ui-space-lg: calc(var(--ui-space-unit) * 4);
+  --ui-content-inset: calc(var(--ui-space-unit) * 6);
+  --ui-control-size: var(--ui-control-regular);
+  --ui-control-padding: var(--ui-control-inset);
+}
+.sf-symbol {
+  --symbol-size: var(--ui-symbol-slot);
+  --symbol-font: var(--ui-symbol-font);
+  font-weight: var(--ui-symbol-weight);
+}
+.sf-symbol[data-symbol-scale="artwork"] {
+  --symbol-size: var(--ui-symbol-artwork-slot);
+  --symbol-font: var(--ui-symbol-artwork-font);
+}
+.sf-symbol[data-symbol-scale="empty"] {
+  --symbol-size: var(--ui-symbol-empty-slot);
+  --symbol-font: var(--ui-symbol-empty-font);
+}
+/* The same compact role is shared by list actions, grouped toolbars,
+   playback controls, table handles, and card overlays in every module. */
+.history-controls,
+.editor-tools,
+.mini-player,
+.track-row,
+.queue-actions,
+.track-actions,
+.task-row,
+.notes-table-handles,
+.browser-address,
+.browser-link-row,
+.browser-folders,
+.browser-tab-card,
+.journal-row {
+  --ui-control-size: var(--ui-control-compact);
+  --ui-control-padding: 0px;
+}
+.icon-button,
+[data-icon-button] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--ui-control-size);
+  min-width: var(--ui-control-size);
+  height: var(--ui-control-size);
+  min-height: var(--ui-control-size);
+  padding: var(--ui-control-padding);
+  border-radius: calc(var(--ui-control-size) / 2);
+  color: var(--text);
+  transition:
+    background-color var(--motion-quick) var(--motion-curve),
+    color var(--motion-quick) var(--motion-curve);
+}
+:is(.icon-button, [data-icon-button]):hover:not(:disabled) {
+  background-color: var(--mac-fill-secondary);
+}
+:is(.icon-button, [data-icon-button]):active:not(:disabled) {
+  background-color: var(--mac-fill);
+}
+:is(.icon-button, [data-icon-button]):focus-visible {
+  outline: 2px solid var(--mac-accent);
+  outline-offset: 2px;
+}
+:is(.icon-button, [data-icon-button]):disabled {
+  opacity: 0.3;
+}
+:is(.primary, .secondary, .destructive),
+.modal footer button:not(.icon-button):not([data-icon-button]) {
+  min-height: var(--ui-field-height);
+  font-size: var(--ui-body-size);
+  font-weight: var(--ui-weight-regular);
+  gap: var(--ui-space-sm);
+  border-radius: var(--ui-field-radius);
+  padding: var(--ui-space-unit) var(--ui-space-md);
+}
+:is(.primary, .secondary, .destructive):has(> .sf-symbol) {
+  display: inline-flex;
+  align-items: center;
+}
+.modal input:not([type="checkbox"]):not([type="range"]):not([type="color"]),
+.modal select {
+  min-height: var(--ui-field-height);
+  border-radius: var(--ui-field-radius);
+  font-size: var(--ui-body-size);
+}
+.context-menu button {
+  font-size: var(--ui-body-size);
+  gap: var(--ui-control-gap);
+}
+:is(
+  .inline-controls,
+  .journal-header-actions,
+  .browser-header-actions,
+  .pdf-toolbar,
+  .pdf-markup-tools,
+  .browser-page-tools,
+  .browser-reader-controls
+) {
+  gap: var(--ui-control-gap);
+}
+.module-header {
+  padding-inline: var(--ui-content-inset);
+  gap: var(--ui-space-lg);
+}
+.module-header h1,
+.browser-start h1,
+.browser-library h1,
+.browser-tab-overview h1 {
+  font-size: var(--ui-title-size);
+  font-weight: var(--ui-weight-semibold);
+  letter-spacing: -0.5px;
+}
+.module-header p,
+.browser-start header p,
+.browser-tab-overview header p {
+  font-size: var(--ui-caption-size);
+}
+.modal h2 {
+  font-weight: var(--ui-weight-semibold);
+}
+.global-search {
+  height: var(--ui-control-regular);
+}
+.editor-tools,
+.history-controls {
+  height: var(--ui-control-regular);
+  padding: var(--ui-control-inset);
+  gap: var(--ui-control-gap);
+}
+.browser-toolbar {
+  gap: var(--ui-control-gap);
+}
+.player-transport,
+.player-output {
+  gap: var(--ui-space-unit);
+}
+.track-actions,
+.queue-actions {
+  gap: var(--ui-space-unit);
+}
+.browser-tabbar {
+  gap: var(--ui-control-gap);
+}
+.browser-tabs-count {
+  min-width: var(--ui-control-regular);
+  height: var(--ui-control-regular);
+  gap: var(--ui-space-unit);
+}
+.browser-tabbar > select {
+  height: var(--ui-field-height);
+  font-size: var(--ui-body-size);
+  border-radius: calc(var(--ui-field-height) / 2);
+}
+:is(
+    .journal-filters,
+    .calendar-module,
+    .music-library-controls,
+    .browser-library-filter,
+    .browser-reader-controls
+  )
+  select {
+  height: var(--ui-field-height);
+  padding: var(--ui-space-unit) var(--ui-space-sm);
+  border-radius: var(--ui-field-radius);
+  font-size: var(--ui-body-size);
+}
+:is(
+    .browser-page-tools,
+    .browser-reader-controls,
+    .pdf-toolbar,
+    .pdf-markup-tools,
+    .browser-link-row
+  )
+  .secondary {
+  font-size: var(--ui-body-size);
+  min-height: var(--ui-field-height);
+  padding: var(--ui-space-unit) var(--ui-space-md);
+}
+input[type="checkbox"] {
+  width: var(--ui-symbol-slot);
+  height: var(--ui-symbol-slot);
+  accent-color: var(--mac-accent);
+  flex-shrink: 0;
+}
+.task-check {
+  width: var(--ui-symbol-slot);
+  height: var(--ui-symbol-slot);
+}
+:root {
+  --ui-control-foreground: var(--text);
+}
+.track-row,
+.queue-actions,
+.track-actions,
+.task-row,
+.notes-table-handles,
+.browser-link-row,
+.browser-folders,
+.journal-row {
+  --ui-control-foreground: var(--secondary);
+}
+.icon-button,
+[data-icon-button] {
+  color: var(--ui-control-foreground);
+}
+.modal :is(.icon-button, [data-icon-button]) {
+  padding: var(--ui-control-padding);
+}
+.primary {
+  background: var(--mac-accent);
+}
+.journal-module .journal-row > .journal-favorite.active {
+  color: var(--mac-accent);
+}
+
+/* Shared application layout roles. These dimensions are app adaptations of the
+   measured kit, not claims of additional Apple-native fixed sizes. */
+:root {
+  --ui-caption-line: 16px;
+  --ui-floating-background: rgba(47, 47, 47, 0.78);
+  --ui-floating-outline: rgba(255, 255, 255, 0.14);
+  --ui-floating-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.3), inset 0 0.5px 0 rgba(255, 255, 255, 0.12);
+  --ui-floating-blur: 20px;
+  --ui-sheet-radius: 12px;
+  --ui-panel-radius: 8px;
+  --ui-sheet-background: #292929;
+  --ui-group-background: rgba(255, 255, 255, 0.035);
+  --ui-popover-background: rgba(44, 44, 44, 0.98);
+  --ui-border: rgba(255, 255, 255, 0.12);
+  --ui-settings-width: 880px;
+  --ui-settings-navigation-width: 208px;
+}
+.desktop-shell.detached {
+  grid-template-rows: var(--titlebar-height) minmax(0, 1fr);
+}
+.sidebar nav[aria-label="앱 탐색"],
+.sidebar > nav {
+  display: grid;
+  gap: 2px;
+}
+.navigation-module {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.nav-module-row {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  border-radius: var(--mac-sidebar-radius);
+}
+.nav-module-row:has(.module-selected) {
+  background: var(--mac-sidebar-selection);
+}
+.nav-module-row .nav-item {
+  flex: 1;
+  min-width: 0;
+}
+.nav-module-row .nav-item.module-selected {
+  background: transparent;
+}
+.nav-module-row .icon-button {
+  --ui-control-size: var(--ui-control-compact);
+  --ui-control-padding: 0px;
+  color: var(--secondary);
+}
+.note-subnav,
+.module-subnav {
+  padding-inline-start: var(--ui-space-lg);
+  margin: 0;
+}
+.sidebar .nav-item.subnav {
+  height: var(--mac-sidebar-row);
+  min-height: var(--mac-sidebar-row);
+  font-size: var(--ui-body-size);
+}
+.module-subnav {
+  display: grid;
+  gap: 0;
+}
+.module-header {
+  height: auto;
+  min-height: 68px;
+  padding-block: var(--ui-space-lg);
+  background: var(--panel);
+  border-bottom: 1px solid var(--separator);
+  backdrop-filter: none;
+}
+.module-header :is(.inline-controls, .form-row, .journal-header-actions) {
+  flex-wrap: wrap;
+}
+.module-pane > .empty-state {
+  height: auto;
+  min-height: calc(100% - 80px);
+}
+:is(button, input, select, textarea) {
+  font-family: inherit;
+}
+:is(.primary, .secondary, .destructive),
+.inline-controls > button:not(.icon-button) {
+  min-height: var(--ui-field-height);
+  padding: var(--ui-space-unit) var(--ui-space-md);
+  border-radius: var(--ui-field-radius);
+  font-size: var(--ui-body-size);
+  line-height: var(--ui-caption-line);
+  box-shadow: none;
+}
+:is(
+  .secondary,
+  .inline-controls > button:not(.icon-button)
+) {
+  background: var(--mac-fill);
+  border: 1px solid var(--ui-border);
+  color: var(--text);
+}
+.secondary:hover:not(:disabled) {
+  background: var(--mac-fill-secondary);
+}
+:is(button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--mac-accent);
+  outline-offset: 2px;
+}
+:where(
+  select,
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not(
+      [type="color"]
+    ):not([type="file"]),
+  textarea
+) {
+  font-size: var(--ui-body-size);
+  color: var(--text);
+  background: var(--mac-fill-tertiary);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-field-radius);
+}
+select {
+  min-height: var(--ui-field-height);
+  max-width: 100%;
+  padding: var(--ui-space-unit) var(--ui-space-sm);
+}
+@supports (appearance: base-select) {
+  select:not([multiple]),
+  select:not([multiple])::picker(select) {
+    appearance: base-select;
+  }
+  select:not([multiple])::picker(select) {
+    background: var(--ui-popover-background);
+    color: var(--text);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-panel-radius);
+    padding: var(--ui-space-unit);
+    box-shadow: 0 12px 32px #0006;
+  }
+  select option {
+    font: inherit;
+    min-height: 24px;
+    padding: var(--ui-space-unit) var(--ui-space-sm);
+    border-radius: var(--ui-field-radius);
+  }
+  select option:checked,
+  select option:hover,
+  select option:focus {
+    background: var(--mac-menu-selection);
+    color: #fff;
+  }
+}
+.modal {
+  max-height: calc(100vh - var(--ui-content-inset) * 2);
+  overflow: auto;
+  border-radius: var(--ui-sheet-radius);
+  background: var(--ui-sheet-background);
+  border: 1px solid var(--ui-border);
+  box-shadow: 0 18px 60px #0006;
+  padding: var(--ui-content-inset);
+}
+.modal-heading {
+  margin-bottom: var(--ui-space-lg);
+}
+.modal label {
+  font-size: var(--ui-body-size);
+}
+.modal p {
+  line-height: 1.5;
+}
+.context-menu,
+.browser-suggestions {
+  background: var(--ui-popover-background);
+  border-radius: var(--ui-panel-radius);
+}
+/* One settings window with a searchable category list. Busy child panels retain
+   their own close guards through EmbeddedModalHost, including category changes. */
+.modal.settings-window {
+  width: min(
+    var(--ui-settings-width),
+    calc(100vw - var(--ui-content-inset) * 2)
+  );
+  padding: 0;
+  overflow: hidden;
+}
+.settings-window > .modal-heading {
+  height: var(--titlebar-height);
+  padding: var(--ui-space-sm) var(--ui-space-lg);
+  margin: 0;
+  border-bottom: 1px solid var(--separator);
+}
+.settings-layout {
+  display: grid;
+  grid-template-columns: var(--ui-settings-navigation-width) minmax(0, 1fr);
+  height: min(
+    620px,
+    calc(100vh - var(--titlebar-height) - var(--ui-content-inset) * 2)
+  );
+  min-height: 0;
+}
+.settings-navigation {
+  padding: var(--ui-space-sm);
+  background: var(--mac-fill-tertiary);
+  border-right: 1px solid var(--separator);
+  overflow: auto;
+}
+.settings-search {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: var(--ui-space-sm);
+  padding: var(--ui-space-sm);
+  margin-bottom: var(--ui-space-md);
+  border-radius: var(--ui-field-radius);
+  background: var(--mac-fill-tertiary);
+}
+.settings-search input {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  min-width: 0;
+  outline: 0;
+}
+.settings-search:focus-within {
+  outline: 2px solid var(--mac-accent);
+}
+.settings-navigation .nav-item {
+  padding-inline: var(--ui-space-sm);
+}
+.settings-nav-group + .settings-nav-group {
+  margin-block-start: var(--ui-space-md);
+}
+.settings-nav-group > h3 {
+  margin: 0 0 var(--ui-space-unit);
+  padding-inline: var(--ui-space-sm);
+  color: var(--secondary);
+  font-size: var(--ui-caption-size);
+  font-weight: var(--ui-weight-semibold);
+}
+.settings-content {
+  padding: var(--ui-content-inset);
+  overflow: auto;
+  min-width: 0;
+}
+.settings-page-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-md);
+  margin-bottom: var(--ui-content-inset);
+}
+.settings-page-heading h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--ui-title-size);
+  margin: 0;
+}
+@media (max-width: 560px) {
+  .settings-window .settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 32%) minmax(0, 1fr);
+  }
+  .settings-navigation {
+    border-right: 0;
+    border-bottom: 1px solid var(--separator);
+  }
+  .settings-nav-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ui-space-unit);
+  }
+  .settings-nav-group > h3 { width: 100%; }
+  .settings-nav-group .nav-item { width: auto; }
+}
+.settings-pane {
+  width: auto;
+  max-width: none;
+  min-width: 0;
+}
+.settings-pane > footer {
+  display: none;
+}
+.settings-pane > label,
+.settings-pane > div:not(.settings-group),
+.settings-pane > section {
+  margin-block: var(--ui-space-md);
+}
+.settings-pane
+  input:not([type="checkbox"]):not([type="range"]):not([type="file"]),
+.settings-pane select {
+  max-width: 100%;
+}
+.settings-pane input[type="range"] {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.settings-pane .music-audio-heading > label,
+.settings-pane .music-check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ui-space-sm);
+}
+.settings-group {
+  margin: 0 0 var(--ui-content-inset);
+}
+.settings-group > h3 {
+  font-size: var(--ui-body-size);
+  font-weight: var(--ui-weight-semibold);
+  margin: 0 0 var(--ui-space-sm);
+}
+.settings-group-content {
+  border: 1px solid var(--separator);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-group-background);
+  overflow: hidden;
+}
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-lg);
+  padding: var(--ui-space-md) var(--ui-space-lg);
+  min-width: 0;
+}
+.settings-row + .settings-row {
+  border-top: 1px solid var(--separator);
+}
+.settings-row > div:first-child {
+  flex: 1 1 180px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.settings-row strong {
+  font-size: var(--ui-body-size);
+  font-weight: var(--ui-weight-regular);
+}
+.settings-row p,
+.settings-help {
+  font-size: var(--ui-caption-size);
+  color: var(--secondary);
+  line-height: 1.5;
+  margin: var(--ui-space-unit) 0 0;
+}
+.settings-row-control {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--ui-space-sm);
+  min-width: 0;
+  max-width: 100%;
+}
+.settings-row-control input[type="checkbox"] {
+  width: var(--ui-symbol-slot);
+  height: var(--ui-symbol-slot);
+  min-height: 0;
+}
+.settings-pane .form-row {
+  flex-wrap: wrap;
+}
+/* Media uses the same library/header/form controls, with content-specific
+   square thumbnails instead of additional decorative card chrome. */
+.media-pane > .module-header {
+  min-height: 68px;
+}
+.media-grid {
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--ui-space-lg);
+}
+.media-grid article {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.media-open {
+  padding: 0;
+  gap: var(--ui-space-sm);
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+.media-thumbnail {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--ui-field-radius);
+  background: var(--mac-fill-tertiary);
+}
+.media-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.media-open > strong {
+  text-align: left;
+  font-size: var(--ui-body-size);
+  font-weight: var(--ui-weight-regular);
+}
+.media-engine-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-md);
+  padding: var(--ui-space-md) var(--ui-space-lg);
+  border: 1px solid var(--separator);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-group-background);
+  margin-bottom: var(--ui-space-lg);
+}
+.media-engine-notice p {
+  flex: 1;
+  margin: 0;
+  font-size: var(--ui-body-size);
+}
+.media-library-help {
+  color: var(--secondary);
+  font-size: var(--ui-caption-size);
+  margin-block: var(--ui-space-md);
+}
+.media-preferences,
+.media-shortcuts,
+.media-playlist {
+  border: 1px solid var(--separator);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-group-background);
+}
+.photo-viewer {
+  width: min(1000px, calc(100vw - var(--ui-content-inset) * 2));
+  background: var(--mac-window-background, #1e1e1e);
+}
+.photo-viewer > img {
+  margin: auto;
+}
+@media (max-width: 760px) {
+  .settings-layout {
+    grid-template-columns: 168px minmax(0, 1fr);
+  }
+  .settings-content {
+    padding: var(--ui-space-lg);
+  }
+  .settings-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--ui-space-sm);
+  }
+  .settings-row > div:first-child {
+    flex: 0 1 auto;
+  }
+  .settings-row-control {
+    max-width: 100%;
+  }
+  .media-engine-notice {
+    flex-wrap: wrap;
+  }
+}
+
+.settings-window .settings-pane {
+  width: 100%;
+  max-width: none;
+}
+:root {
+  --ui-check-size: 14px;
+}
+:is(.modal, .settings-pane) input:is([type="checkbox"], [type="radio"]) {
+  width: var(--ui-check-size);
+  height: var(--ui-check-size);
+  min-height: var(--ui-check-size);
+  padding: 0;
+  flex: 0 0 auto;
+  accent-color: var(--mac-accent);
+}
+:is(.modal, .settings-pane)
+  label:has(> input:is([type="checkbox"], [type="radio"])) {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ui-space-sm);
+}
+.settings-pane .form-row {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.settings-pane .form-row > label {
+  min-width: 0;
+}
+.settings-pane button:not(.icon-button):not([data-icon-button]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-control-gap);
+  min-height: var(--ui-field-height);
+  padding: var(--ui-space-unit) var(--ui-space-md);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-field-radius);
+  background: var(--mac-fill);
+  font-size: var(--ui-body-size);
+}
+.settings-pane button:not(.icon-button):hover:not(:disabled) {
+  background: var(--mac-fill-secondary);
+}
+.settings-pane > div:has(> label > input[type="checkbox"]),
+.settings-pane > details {
+  border: 1px solid var(--separator);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-group-background);
+  padding: var(--ui-space-md);
+}
+.settings-pane summary {
+  cursor: default;
+}
+.settings-pane a {
+  color: var(--accent);
+}
+.settings-pane :is(h3, h4) {
+  font-size: var(--ui-body-size);
+}
+
+.sidebar-section-heading {
+  margin: 0;
+  padding: var(--ui-space-sm) var(--ui-space-md) var(--ui-space-unit);
+  font-size: var(--ui-caption-size);
+  line-height: var(--ui-caption-line);
+  font-weight: var(--ui-weight-semibold);
+  color: var(--secondary);
+}
+.sidebar .nav-item > span:not(.sf-symbol) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sidebar .nav-item.subnav > .sf-symbol {
+  flex-shrink: 0;
+}
+.sidebar .folder-group > summary::after {
+  font-family: "SF Symbols";
+  content: "\10018a";
+  font-size: var(--ui-symbol-font);
+  font-weight: var(--ui-symbol-weight);
+}
+.sidebar .folder-group[open] > summary::after {
+  transform: rotate(90deg);
+}
+.sidebar .folder-item.nested-folder {
+  padding-inline-start: calc(var(--ui-space-lg) * 2);
+}
+.sidebar
+  .nav-module-row
+  .nav-item.module-selected:has(+ .icon-button[aria-expanded="true"]) {
+  color: var(--text);
+}
+.nav-module-row:has(.module-selected):has(.icon-button[aria-expanded="true"]) {
+  background: transparent;
+}
+/* Sidebar section headers share one hierarchy across Notes, Music, Photos and Journal.
+   Spacing below is app-defined; 32px rows/13px text/8px corners remain kit measurements. */
+.sidebar-section-header {
+  display: flex;
+  align-items: center;
+  min-height: var(--ui-control-compact);
+  padding-inline: var(--ui-space-md) var(--ui-space-unit);
+}
+.sidebar-section-header .sidebar-section-heading {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 0;
+}
+.sidebar-section-header .icon-button {
+  --ui-control-size: var(--ui-control-compact);
+  --ui-control-padding: 0px;
+  color: var(--secondary);
+}
+.sidebar-collection-group + .sidebar-collection-group {
+  margin-top: var(--ui-space-sm);
+}
+.sidebar .module-subnav .nav-item.subnav {
+  padding-inline: var(--ui-space-md);
+}
+.sidebar .module-subnav .nav-item.nested-folder {
+  padding-inline-start: calc(var(--ui-space-md) + var(--mac-sidebar-slot));
+}
+.playlist-add-control {
+  display: inline-flex;
+  align-items: center;
+}
+/* Grouped settings, following Apple Form/Settings guidance. Spacing is an app
+   adaptation of the existing kit; semantic fieldsets and native input behavior remain. */
+.settings-content .settings-pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-md);
+}
+.settings-content .settings-pane > :is(p, label, div, section, fieldset) {
+  margin-block: 0;
+}
+:is(.settings-content, .modal) fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--ui-space-lg);
+  border: 1px solid var(--separator);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-group-background);
+}
+:is(.settings-content, .modal) legend {
+  padding: 0 var(--ui-space-sm);
+  color: var(--text);
+  font-size: var(--ui-body-size);
+  font-weight: var(--ui-weight-semibold);
+}
+.settings-content
+  :is(fieldset, .settings-group-content)
+  > :is(p, label, .form-row, div)
+  + :is(p, label, .form-row, div) {
+  margin-top: var(--ui-space-md);
+}
+.settings-content label {
+  min-width: 0;
+  gap: var(--ui-space-sm);
+  line-height: 1.5;
+}
+.settings-content p {
+  overflow-wrap: anywhere;
+  margin-block: 0;
+  color: var(--secondary);
+  font-size: var(--ui-body-size);
+}
+:is(.settings-content, .modal)
+  :is(input, textarea):not([type="range"]):not([type="checkbox"]):not(
+    [type="radio"]
+  ):not([type="file"]):not([type="color"]) {
+  min-height: var(--ui-field-height);
+  padding: var(--ui-space-unit) var(--ui-space-sm);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.settings-content input[readonly] {
+  color: var(--secondary);
+  background: var(--mac-fill-tertiary);
+}
+.settings-content .form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-sm);
+}
+.settings-content [role="alert"] {
+  color: var(--text);
+  padding: var(--ui-space-md);
+  border-inline-start: 2px solid var(--mac-accent);
+  background: var(--mac-fill-tertiary);
+  border-radius: var(--ui-field-radius);
+  overflow-wrap: anywhere;
+}
+.settings-content [role="status"] {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.settings-content :is(select, button, input, textarea):disabled {
+  cursor: default;
+}
+.settings-content .settings-group-content {
+  overflow: visible;
+}
+.settings-content .settings-row {
+  flex-wrap: wrap;
+}
+.settings-content .settings-row-control {
+  min-width: 0;
+}
+.settings-content .settings-pane > button.primary:last-child {
+  align-self: flex-end;
+  margin-top: var(--ui-space-sm);
+}
+.music-library-controls > select {
+  min-width: 0;
+  max-width: min(100%, 240px);
+  text-overflow: ellipsis;
+}
+.settings-content .music-help {
+  font-size: var(--ui-caption-size);
+}
+.content-column {
+  grid-area: 2/2/3/3;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.content-column > .workspace {
+  flex: 1;
+  min-height: 0;
+}
+.detached .content-column {
+  grid-area: 2/1/3/2;
+}
+.player-layout-controls {
+  grid-area: layout;
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-unit);
+}
+.mini-player.is-compact .player-timeline,
+.mini-player.is-compact .player-output,
+.mini-player.is-compact .player-shuffle,
+.mini-player.is-compact .player-repeat,
+.mini-player.is-compact .player-information > span {
+  display: none;
+}
+/* Feedback participates in document flow. It never covers the transport bar, editor,
+   game board, or browser surface. Persistent issues have no dismiss timer. */
+.app-feedback {
+  flex: none;
+  max-height: min(34vh, 240px);
+  overflow: auto;
+  border-bottom: 1px solid var(--separator);
+  background: var(--mac-fill-secondary);
+}
+.app-status,
+.app-issue {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-md);
+  padding: var(--ui-space-sm) var(--ui-content-inset);
+  font-size: var(--ui-caption-size);
+  min-width: 0;
+}
+.app-status p {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 0;
+  color: var(--mac-secondary);
+}
+.app-issue + .app-issue,
+.app-issue + .app-status {
+  border-top: 1px solid var(--separator);
+}
+.app-issue-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.app-issue-text strong {
+  font-size: var(--ui-body-size);
+}
+.app-issue details {
+  color: var(--mac-secondary);
+}
+.app-issue summary {
+  cursor: pointer;
+}
+.app-issue p {
+  white-space: pre-wrap;
+  margin: var(--ui-space-sm) 0;
+}
+.app-feedback-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-sm);
+  flex-wrap: wrap;
+}
+.feedback-history ol {
+  list-style: none;
+  padding: 0;
+}
+.feedback-history-entry {
+  padding: var(--ui-space-md) 0;
+  border-bottom: 1px solid var(--separator);
+  overflow-wrap: anywhere;
+}
+.feedback-history-entry p {
+  white-space: pre-wrap;
+  margin-block: var(--ui-space-sm);
+}
+.feedback-history-entry small {
+  color: var(--mac-secondary);
+}
+.feedback-toggle {
+  position: relative;
+}
+.feedback-unread {
+  position: absolute;
+  inset-block-start: var(--ui-space-unit);
+  inset-inline-end: var(--ui-space-unit);
+  width: var(--ui-space-sm);
+  height: var(--ui-space-sm);
+  border-radius: 50%;
+  background: var(--accent);
+  pointer-events: none;
+}
+@media (max-width: 1100px) {
+  .app-issue {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .app-issue-text {
+    flex-basis: 100%;
+  }
+}
+@media print {
+  .app-feedback,
+  .feedback-history,
+  .transport-bar {
+    display: none !important;
+  }
+}
+.ipod-window-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.ipod-window-layout > .ipod-screen {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+.browser-window-title > .icon-button {
+  margin-inline-start: auto;
+}
+
+.list-continuation {
+  display: flex;
+  justify-content: center;
+  padding: var(--ui-content-inset);
+}
+.player-output,
+.player-layout-controls {
+  min-width: 0;
+}
+
+.module-header
+  > :is(
+    .music-library-controls,
+    .journal-header-actions,
+    .inline-controls,
+    .form-row,
+    .module-header-actions
+  ),
+.module-header > button:not(:first-child) {
+  margin-inline-start: auto;
+}
+.module-header
+  > :is(
+    .music-library-controls,
+    .journal-header-actions,
+    .inline-controls,
+    .form-row,
+    .module-header-actions
+  ) {
+  justify-content: flex-end;
+  max-width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.calendar-navigation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--ui-control-gap);
+  margin-top: var(--ui-space-sm);
+}
+.pdf-navigation,
+.pdf-view-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--ui-control-gap);
+  min-width: 0;
+}
+.pdf-view-actions {
+  margin-inline-start: auto;
+  justify-content: flex-end;
+}
+
+.calendar-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--ui-space-lg);
+  align-items: center;
+}
+.calendar-heading > :is(h1, p) {
+  grid-column: 2;
+}
+.calendar-heading > .calendar-navigation {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  margin-top: 0;
+}

@@ -1,0 +1,115 @@
+/* iTunes for Windows 12.13.10.3. Keep the original PNG strips intact.
+   Use the existing symbol slot and current foreground for selected and dark states. */
+@supports (mask-image: linear-gradient(black, black)) {
+ @media (forced-colors: none) {
+  :is(
+    :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="previous"],
+    :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="next"],
+    :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="play"],
+    :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="pause"],
+    :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="volume"],
+    :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="muted"],
+    :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="shuffle"],
+    :is(.global-search, .home-search, .settings-search) .sf-symbol[data-symbol-scale="control"][data-symbol-name="search"],
+    :is(.sidebar, .home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="music"],
+    :is(.sidebar, .home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="playlist"],
+    :is(.sidebar, .home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="folder"],
+    :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="queue"]
+  ) {
+    font-size: 0;
+  }
+  :is(
+    :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="previous"],
+    :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="next"],
+    :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="play"],
+    :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="pause"],
+    :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="volume"],
+    :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="muted"],
+    :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="shuffle"],
+    :is(.global-search, .home-search, .settings-search) .sf-symbol[data-symbol-scale="control"][data-symbol-name="search"],
+    :is(.sidebar, .home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="music"],
+    :is(.sidebar, .home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="playlist"],
+    :is(.sidebar, .home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="folder"],
+    :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="queue"]
+  )::before {
+    content: "";
+    display: block;
+    flex: none;
+    width: 100%;
+    background-color: currentColor;
+    mask-repeat: no-repeat;
+  }
+  :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="previous"]::before {
+    mask-image: url("./itunes/previous.png");
+    mask-size: 500% 100%;
+    mask-position: 25% 0%;
+    aspect-ratio: 60 / 60;
+  }
+  :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="next"]::before {
+    mask-image: url("./itunes/next.png");
+    mask-size: 500% 100%;
+    mask-position: 25% 0%;
+    aspect-ratio: 60 / 60;
+  }
+  :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="play"]::before {
+    mask-image: url("./itunes/play.png");
+    mask-size: 500% 100%;
+    mask-position: 25% 0%;
+    aspect-ratio: 60 / 60;
+  }
+  :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="pause"]::before {
+    mask-image: url("./itunes/pause.png");
+    mask-size: 500% 100%;
+    mask-position: 25% 0%;
+    aspect-ratio: 60 / 60;
+  }
+  :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="volume"]::before {
+    mask-image: url("./itunes/volume.png");
+    mask-size: 300% 200%;
+    mask-position: 50% 100%;
+    aspect-ratio: 34 / 34;
+  }
+  :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="muted"]::before {
+    mask-image: url("./itunes/volume.png");
+    mask-size: 300% 200%;
+    mask-position: 50% 0%;
+    aspect-ratio: 34 / 34;
+  }
+  :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="shuffle"]::before {
+    mask-image: url("./itunes/shuffle.png");
+    mask-size: 300% 100%;
+    mask-position: 50% 0%;
+    aspect-ratio: 40 / 36;
+  }
+  :is(.global-search, .home-search, .settings-search) .sf-symbol[data-symbol-scale="control"][data-symbol-name="search"]::before {
+    mask-image: url("./itunes/search.png");
+    mask-size: 300% 100%;
+    mask-position: 50% 0%;
+    aspect-ratio: 34 / 34;
+  }
+  :is(.sidebar, .home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="music"]::before {
+    mask-image: url("./itunes/music.png");
+    mask-size: 100% 100%;
+    mask-position: 0% 0%;
+    aspect-ratio: 100 / 100;
+  }
+  :is(.sidebar, .home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="playlist"]::before {
+    mask-image: url("./itunes/playlist.png");
+    mask-size: 100% 100%;
+    mask-position: 0% 0%;
+    aspect-ratio: 100 / 100;
+  }
+  :is(.sidebar, .home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="folder"]::before {
+    mask-image: url("./itunes/folder.png");
+    mask-size: 100% 100%;
+    mask-position: 0% 0%;
+    aspect-ratio: 32 / 32;
+  }
+  :is(.mini-player, .music-now-playing, .volume-popover, .queue-popover) .sf-symbol[data-symbol-scale="control"][data-symbol-name="queue"]::before {
+    mask-image: url("./itunes/playlist.png");
+    mask-size: 100% 100%;
+    mask-position: 0% 0%;
+    aspect-ratio: 100 / 100;
+  }
+ }
+}

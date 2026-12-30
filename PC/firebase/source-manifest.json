@@ -1,0 +1,18 @@
+{
+  "archive": "Archive-R57-FULL-SOURCE-CLEAN.zip",
+  "configuration": {
+    "path": "Archive-Organized/PC/build/Archive/app/config/firebase-config.js",
+    "sha256": "7fecd13470aeb6fa310bbabc4f182acbe2e8f20371e92febb96b0e43c42dd5e4"
+  },
+  "references": [
+    {
+      "path": "Archive-Organized/Server/reference/firebase/firestore.rules",
+      "sha256": "95f46286dad4aa1f68ad8d1fffdd2e09cf5a4078c25bc1a6b9ef499579f0c7ba"
+    },
+    {
+      "path": "Archive-Organized/Server/reference/firebase/firestore.indexes.json",
+      "sha256": "3dc8e298ac0341946d71756eacb48fdb4121daadd3376695805b7bad7a7f77b6"
+    }
+  ],
+  "desktopOAuthSecretJsonInArchive": false
+}

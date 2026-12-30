@@ -1,0 +1,58 @@
+{
+  "source": {
+    "title": "Apple macOS 27 UI Kit",
+    "url": "https://www.sketch.com/s/57153a31-3379-4737-8ac6-dbfd6525f052",
+    "sha256": "54bad59ec28fa8bc0d1fdc3f61a79dd5a04f71c959acffbc3ef91f5379ad5b16"
+  },
+  "sidebar": {
+    "master": "Sidebars/Dark/Medium/Items/Level 0 - Selected",
+    "height": 32,
+    "fontSize": 13,
+    "lineHeight": 16,
+    "radius": 8,
+    "selection": "rgba(255, 255, 255, 0.11)",
+    "width": 256,
+    "leadingSlot": 20,
+    "leadingInset": 14,
+    "labelOffset": 24
+  },
+  "toolbar": {
+    "master": "Titlebars and Toolbars/Dark/XL/Buttons/Active/1",
+    "height": 36,
+    "buttonInset": 4,
+    "buttonHeight": 28,
+    "titlebarHeight": 52,
+    "buttonGap": 9,
+    "sixButtonGroupWidth": 221,
+    "twoButtonGroupWidth": 73,
+    "symbolFontSize": 13,
+    "symbolFontWeight": "SFPro-Medium",
+    "symbolFeature": "ss16"
+  },
+  "windowControls": {
+    "master": "Titlebars/Dark/Window Controls/Standard/Active",
+    "diameter": 14,
+    "step": 23,
+    "colors": {
+      "Expand": "rgba(88, 199, 59, 1)",
+      "Minimize": "rgba(255, 205, 48, 1)",
+      "Close": "rgba(240, 110, 106, 1)"
+    }
+  },
+  "menu": {
+    "master": "Menus/Dark/Regular/Menu without Selection/Items/2 - Hover",
+    "height": 24,
+    "radius": 8,
+    "selection": "rgba(0, 105, 249, 1)"
+  },
+  "colors": {
+    "System Colors/Dark/8 Blue": "rgba(0, 145, 255, 1)",
+    "Fills/Dark/3 Tertiary": "rgba(255, 255, 255, 0.05)",
+    "Fills/Dark/2 Secondary": "rgba(255, 255, 255, 0.08)",
+    "Fills/Dark/1 Primary": "rgba(255, 255, 255, 0.1)",
+    "Labels/Dark/1 Primary": "rgba(255, 255, 255, 1)",
+    "Labels/Dark/2 Secondary": "rgba(255, 255, 255, 0.55)",
+    "Labels/Dark/3 Tertiary": "rgba(255, 255, 255, 0.25)",
+    "Window Backgrounds/Dark Background": "rgba(30, 30, 30, 1)"
+  }
+}
