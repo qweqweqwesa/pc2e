@@ -1,0 +1,266 @@
+/* Game boards and original card artwork use app-defined geometry. App controls
+   share the measured Apple-kit roles; game art is not an Apple measurement. */
+.arcade-module {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.arcade-module > .module-header {
+  flex-shrink: 0;
+}
+.arcade-scroll {
+  min-height: 0;
+  overflow: auto;
+  padding: var(--ui-content-inset);
+  flex: 1;
+}
+.arcade-game-list {
+  max-width: 900px;
+  margin: auto;
+}
+.arcade-game-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-lg);
+  padding: var(--ui-space-lg) var(--ui-space-md);
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid var(--separator);
+}
+.arcade-game-row:hover {
+  background: var(--mac-fill-secondary);
+}
+.arcade-game-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.arcade-game-glyph {
+  display: grid;
+  place-items: center;
+  padding: var(--ui-space-lg);
+  border-radius: var(--ui-field-radius);
+  color: #bcd3f8;
+  background: var(--mac-fill-secondary);
+}
+.arcade-glyph-snake {
+  color: #a8ddc7;
+}
+.arcade-game-copy {
+  display: grid;
+  gap: var(--ui-space-unit);
+  flex: 1;
+}
+.arcade-game-copy strong {
+  font-size: 17px;
+  font-weight: var(--ui-weight-semibold);
+}
+.arcade-game-copy small,
+.arcade-help,
+.arcade-caption,
+.arcade-records p {
+  color: var(--mac-secondary);
+  font-size: var(--ui-caption-size);
+  line-height: 1.6;
+}
+.arcade-records {
+  max-width: 900px;
+  margin: var(--ui-space-lg) auto;
+  padding: var(--ui-space-md);
+  background: var(--mac-fill-secondary);
+  border-radius: var(--ui-field-radius);
+}
+.arcade-records summary {
+  cursor: pointer;
+  padding: var(--ui-space-sm) 0;
+}
+.arcade-records dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ui-space-md);
+  padding: var(--ui-space-unit);
+}
+.arcade-game {
+  max-width: 1100px;
+  margin: auto;
+}
+.arcade-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--ui-space-lg);
+}
+.arcade-toolbar h2 {
+  font-size: 18px;
+  margin: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.arcade-hud {
+  display: flex;
+  justify-content: center;
+  gap: var(--ui-space-lg);
+  margin-bottom: var(--ui-space-md);
+  font-size: var(--ui-caption-size);
+  font-variant-numeric: tabular-nums;
+}
+.arcade-board-wrap {
+  display: flex;
+  justify-content: center;
+  gap: var(--ui-space-lg);
+}
+.arcade-board {
+  position: relative;
+  max-width: 100%;
+  line-height: 0;
+}
+.arcade-board canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 54vh;
+  width: auto;
+  object-fit: contain;
+  border: 1px solid var(--separator);
+}
+.arcade-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #101214c9;
+  line-height: 1.5;
+  text-align: center;
+  padding: var(--ui-space-lg);
+  pointer-events: none;
+}
+.arcade-overlay strong {
+  font-size: 20px;
+}
+.arcade-overlay p {
+  color: var(--mac-secondary);
+}
+.arcade-stack-next {
+  min-width: 64px;
+  font-size: var(--ui-caption-size);
+}
+.arcade-stack-next p {
+  color: var(--mac-secondary);
+  margin: 0 0 var(--ui-space-sm);
+}
+.arcade-piece {
+  min-height: 32px;
+  margin-bottom: var(--ui-space-md);
+}
+.arcade-piece > div {
+  display: flex;
+}
+.arcade-piece i {
+  width: 12px;
+  height: 12px;
+  margin: 1px;
+}
+.arcade-pad {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--ui-space-md);
+  max-width: 640px;
+  margin: var(--ui-space-lg) auto;
+  flex-wrap: wrap;
+  user-select: none;
+  touch-action: none;
+}
+.arcade-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, var(--ui-control-regular));
+  gap: var(--ui-space-unit);
+}
+.arcade-dpad button:first-child {
+  grid-column: 2;
+}
+.arcade-dpad button:nth-child(2) {
+  grid-column: 1;
+}
+.arcade-pad-middle,
+.arcade-pad-actions {
+  display: flex;
+  gap: var(--ui-space-sm);
+}
+.arcade-pad button {
+  touch-action: none;
+  user-select: none;
+  min-width: var(--ui-control-regular);
+  min-height: var(--ui-control-regular);
+}
+.arcade-game > .arcade-help {
+  text-align: center;
+}
+.arcade-view-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--ui-space-sm);
+  margin: var(--ui-space-lg) 0;
+}
+.arcade-filter {
+  display: flex;
+  gap: var(--ui-space-sm);
+  align-items: center;
+  margin: var(--ui-space-md) 0;
+}
+.arcade-empty {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: var(--ui-space-md);
+  padding: var(--ui-content-inset);
+}
+.arcade-game:fullscreen {
+  background: var(--mac-window-background, #202124);
+  padding: var(--ui-content-inset);
+  overflow: auto;
+  max-width: none;
+}
+.arcade-game:fullscreen canvas {
+  max-height: 68vh;
+}
+@media (max-width: 700px) {
+  .arcade-scroll {
+    padding: var(--ui-space-lg);
+  }
+  .arcade-pad {
+    justify-content: center;
+  }
+  .arcade-game-row {
+    gap: var(--ui-space-sm);
+  }
+  .arcade-game-glyph {
+    padding: var(--ui-space-sm);
+  }
+}
+/* Play surfaces fit the available window; only libraries and game selection scroll. */
+.arcade-play-area { flex:1; min-height:0; overflow:hidden; padding:var(--ui-space-lg); container-type:size; }
+.arcade-play-area > .arcade-game { display:flex; flex-direction:column; height:100%; min-height:0; }
+.arcade-play-area .arcade-toolbar { flex-shrink:0; margin-bottom:var(--ui-space-sm); }
+.arcade-play-area .arcade-board-wrap { flex:1; min-height:0; overflow:hidden; }
+.arcade-play-area .arcade-board { height:100%; max-width:100%; }
+.arcade-play-area .arcade-board canvas { height:100%; max-height:100%; width:auto; max-width:100%; object-fit:contain; touch-action:none; }
+.arcade-play-area .arcade-pad { flex-shrink:0; width:100%; margin:var(--ui-space-sm) auto; }
+.arcade-play-area .arcade-stack-next { overflow:hidden; }
+.arcade-play-area .arcade-help { margin:var(--ui-space-unit) 0; }
+.arcade-play-area .arcade-hud { flex-shrink:0; margin-bottom:var(--ui-space-sm); }
+.arcade-game:fullscreen { overflow:hidden; display:flex; flex-direction:column; }
+.arcade-game:fullscreen canvas { max-height:100%; }
+.arcade-breakout .arcade-view-actions { justify-content:center; margin:var(--ui-space-sm); }
+@container (max-height:450px) {
+ .arcade-play-area .arcade-pad { gap:var(--ui-space-unit); flex-wrap:nowrap; }
+ .arcade-play-area .arcade-stack-next .arcade-piece:nth-last-child(-n+2) { display:none; }
+}
+.arcade-game-list { border:1px solid var(--separator); border-radius:var(--ui-field-radius); overflow:hidden; background:var(--mac-fill-secondary); }
+.arcade-game-row:last-child { border-bottom:0; }
+.arcade-game-glyph { color:var(--accent); background:transparent; }

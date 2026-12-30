@@ -1,0 +1,60 @@
+[package]
+name = "archive-desktop"
+version = "0.4.41"
+description = "Archive desktop application"
+edition = "2021"
+
+[lib]
+name = "archive_desktop_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+anyhow="1"
+ed25519-dalek="2"
+localsend = { path="localsend", features=["http"] }
+tokio = {version="1",features=["full"]}
+mdns-sd="0.13"
+bytes="1"
+qrcode={version="0.14",default-features=false,features=["svg"]}
+if-addrs="0.13"
+rodio = { version = "=0.20.1", default-features = false, features = ["symphonia-all"] }
+tauri = { version = "=2.12.5", features = ["protocol-asset", "unstable", "tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libloading = "=0.7.4"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+tauri-plugin-single-instance = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-opener = "2"
+archive-features = { path = "../crates/archive-features" }
+archive-core = { path = "../crates/archive-core", version = "=0.2.0", features = ["desktop-storage-v2"] }
+archive-firebase = { path = "../crates/archive-firebase" }
+archive-session = { path = "../crates/archive-session" }
+
+tauri-plugin-fs = "2"
+uuid = {version="1",features= ["v4"] }
+
+archive-media = { path = "../crates/archive-media" }
+archive-audio = { path = "../crates/archive-audio" }
+tauri-plugin-dialog = "2"
+
+trash = "5"
+tempfile="3"
+rusqlite= {version="0.41",features= ["bundled"] }
+
+sha2 = "0.10"
+base64 = "0.22"
+
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39.1"
+windows = { version = "=0.62.2", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_Com_StructuredStorage", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"] }
+
+[features]
+default = []
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+strip = "debuginfo"

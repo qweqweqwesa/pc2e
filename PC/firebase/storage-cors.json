@@ -1,0 +1,27 @@
+[
+  {
+    "origin": [
+      "http://tauri.localhost",
+      "https://tauri.localhost",
+      "http://127.0.0.1:1420"
+    ],
+    "method": [
+      "GET",
+      "HEAD",
+      "POST",
+      "PUT"
+    ],
+    "responseHeader": [
+      "Content-Type",
+      "Content-Length",
+      "ETag",
+      "X-Goog-Upload-Protocol",
+      "X-Goog-Upload-Command",
+      "X-Goog-Upload-URL",
+      "X-Goog-Upload-Offset",
+      "X-Goog-Upload-Status",
+      "X-Goog-Upload-Size-Received"
+    ],
+    "maxAgeSeconds": 3600
+  }
+]

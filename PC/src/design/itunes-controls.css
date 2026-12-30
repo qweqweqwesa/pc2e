@@ -1,0 +1,224 @@
+/* Unmodified iTunes PNGs. Choose frames by background position; no runtime dependency. */
+@media (forced-colors:none) {
+:is(
+  :is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="previous"],
+  :is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="next"],
+  :is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="play"],
+  :is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="pause"],
+  :is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="volume"],
+  :is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="muted"],
+  :is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="shuffle"],
+  :is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="queue"],
+  :is(.global-search,.library-search,.settings-search,.source-list,.home-search) .sf-symbol[data-symbol-scale="control"][data-symbol-name="search"],
+  :is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="music"],
+  :is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="playlist"],
+  :is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="folder"],
+  :is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="albums"],
+  :is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="video"],
+  :is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="photos"],
+  :is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="star"],
+  .source-list .source-heading .sf-symbol[data-symbol-scale="control"][data-symbol-name="forward"],
+  :is(.source-list,.titlebar,.settings-window) .sf-symbol[data-symbol-scale="control"][data-symbol-name="gear"],
+  .source-list .source-catalog .sf-symbol[data-symbol-scale="control"][data-symbol-name="plus"],
+  .history-controls .sf-symbol[data-symbol-scale="control"][data-symbol-name="back"],
+  .history-controls .sf-symbol[data-symbol-scale="control"][data-symbol-name="forward"],
+  .album-mini .sf-symbol[data-symbol-scale="control"][data-symbol-name="music"],
+  :is(.music-library,.titlebar) .sf-symbol[data-symbol-scale="control"][data-symbol-name="ellipsis"]
+) {font-size:0}
+:is(
+  :is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="previous"],
+  :is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="next"],
+  :is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="play"],
+  :is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="pause"],
+  :is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="volume"],
+  :is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="muted"],
+  :is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="shuffle"],
+  :is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="queue"],
+  :is(.global-search,.library-search,.settings-search,.source-list,.home-search) .sf-symbol[data-symbol-scale="control"][data-symbol-name="search"],
+  :is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="music"],
+  :is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="playlist"],
+  :is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="folder"],
+  :is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="albums"],
+  :is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="video"],
+  :is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="photos"],
+  :is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="star"],
+  .source-list .source-heading .sf-symbol[data-symbol-scale="control"][data-symbol-name="forward"],
+  :is(.source-list,.titlebar,.settings-window) .sf-symbol[data-symbol-scale="control"][data-symbol-name="gear"],
+  .source-list .source-catalog .sf-symbol[data-symbol-scale="control"][data-symbol-name="plus"],
+  .history-controls .sf-symbol[data-symbol-scale="control"][data-symbol-name="back"],
+  .history-controls .sf-symbol[data-symbol-scale="control"][data-symbol-name="forward"],
+  .album-mini .sf-symbol[data-symbol-scale="control"][data-symbol-name="music"],
+  :is(.music-library,.titlebar) .sf-symbol[data-symbol-scale="control"][data-symbol-name="ellipsis"]
+)::before {
+  display:block;content:"";flex:none;width:100%;background-repeat:no-repeat;
+}
+:is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="previous"]::before {
+  background-image:url("./itunes/previous.png");
+  background-size:500% 100%;
+  background-position:25% 0%;
+  aspect-ratio:60 / 60;
+}
+:is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) button:not(:disabled):active  .sf-symbol[data-symbol-scale="control"][data-symbol-name="previous"]::before {background-position-x:50%}
+:is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="next"]::before {
+  background-image:url("./itunes/next.png");
+  background-size:500% 100%;
+  background-position:25% 0%;
+  aspect-ratio:60 / 60;
+}
+:is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) button:not(:disabled):active  .sf-symbol[data-symbol-scale="control"][data-symbol-name="next"]::before {background-position-x:50%}
+:is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="play"]::before {
+  background-image:url("./itunes/play.png");
+  background-size:500% 100%;
+  background-position:25% 0%;
+  aspect-ratio:60 / 60;
+}
+:is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) button:not(:disabled):active  .sf-symbol[data-symbol-scale="control"][data-symbol-name="play"]::before {background-position-x:50%}
+:is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="pause"]::before {
+  background-image:url("./itunes/pause.png");
+  background-size:500% 100%;
+  background-position:25% 0%;
+  aspect-ratio:60 / 60;
+}
+:is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) button:not(:disabled):active  .sf-symbol[data-symbol-scale="control"][data-symbol-name="pause"]::before {background-position-x:50%}
+:is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="volume"]::before {
+  background-image:url("./itunes/volume.png");
+  background-size:300% 200%;
+  background-position:50% 100%;
+  aspect-ratio:34 / 34;
+}
+:is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) button:not(:disabled):active  .sf-symbol[data-symbol-scale="control"][data-symbol-name="volume"]::before {background-position-x:100%}
+:is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="muted"]::before {
+  background-image:url("./itunes/volume.png");
+  background-size:300% 200%;
+  background-position:50% 0%;
+  aspect-ratio:34 / 34;
+}
+:is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) button:not(:disabled):active  .sf-symbol[data-symbol-scale="control"][data-symbol-name="muted"]::before {background-position-x:100%}
+:is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="shuffle"]::before {
+  background-image:url("./itunes/shuffle.png");
+  background-size:300% 100%;
+  background-position:50% 0%;
+  aspect-ratio:40 / 36;
+}
+:is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) button:not(:disabled):active  .sf-symbol[data-symbol-scale="control"][data-symbol-name="shuffle"]::before {background-position-x:100%}
+:is(.mini-player,.music-now-playing,.volume-popover,.queue-popover,.music-library) .sf-symbol[data-symbol-scale="control"][data-symbol-name="queue"]::before {
+  background-image:url("./itunes/playlist.png");
+  background-size:100% 100%;
+  background-position:0% 0%;
+  aspect-ratio:100 / 100;
+}
+:is(.global-search,.library-search,.settings-search,.source-list,.home-search) .sf-symbol[data-symbol-scale="control"][data-symbol-name="search"]::before {
+  background-image:url("./itunes/search.png");
+  background-size:300% 100%;
+  background-position:50% 0%;
+  aspect-ratio:34 / 34;
+}
+:is(.global-search,.library-search,.settings-search,.source-list,.home-search) button:not(:disabled):active  .sf-symbol[data-symbol-scale="control"][data-symbol-name="search"]::before {background-position-x:100%}
+:is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="music"]::before {
+  background-image:url("./itunes/music.png");
+  background-size:100% 100%;
+  background-position:0% 0%;
+  aspect-ratio:100 / 100;
+}
+:is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="playlist"]::before {
+  background-image:url("./itunes/playlist.png");
+  background-size:100% 100%;
+  background-position:0% 0%;
+  aspect-ratio:100 / 100;
+}
+:is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="folder"]::before {
+  background-image:url("./itunes/folder.png");
+  background-size:100% 100%;
+  background-position:0% 0%;
+  aspect-ratio:32 / 32;
+}
+:is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="albums"]::before {
+  background-image:url("./itunes/collection.png");
+  background-size:100% 100%;
+  background-position:0% 0%;
+  aspect-ratio:32 / 32;
+}
+:is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="video"]::before {
+  background-image:url("./itunes/video.png");
+  background-size:100% 100%;
+  background-position:0% 0%;
+  aspect-ratio:100 / 100;
+}
+:is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="photos"]::before {
+  background-image:url("./itunes/media.png");
+  background-size:100% 100%;
+  background-position:0% 0%;
+  aspect-ratio:100 / 100;
+}
+:is(.source-list .source-catalog,.source-list .source-entry,.home-grid) .sf-symbol[data-symbol-scale="control"][data-symbol-name="star"]::before {
+  background-image:url("./itunes/rating.png");
+  background-size:300% 200%;
+  background-position:50% 100%;
+  aspect-ratio:56 / 56;
+}
+.source-list .source-heading .sf-symbol[data-symbol-scale="control"][data-symbol-name="forward"]::before {
+  background-image:url("./itunes/forward.png");
+  background-size:300% 200%;
+  background-position:50% 0%;
+  aspect-ratio:18 / 28;
+}
+:is(.source-list,.titlebar,.settings-window) .sf-symbol[data-symbol-scale="control"][data-symbol-name="gear"]::before {
+  background-image:url("./itunes/settings.png");
+  background-size:100% 100%;
+  background-position:0% 0%;
+  aspect-ratio:200 / 200;
+}
+.source-list .source-catalog .sf-symbol[data-symbol-scale="control"][data-symbol-name="plus"]::before {
+  background-image:url("./itunes/add.png");
+  background-size:400% 200%;
+  background-position:33.3333% 0%;
+  aspect-ratio:50 / 46;
+}
+.source-list .source-catalog button:not(:disabled):active  .sf-symbol[data-symbol-scale="control"][data-symbol-name="plus"]::before {background-position-x:100%}
+.history-controls .sf-symbol[data-symbol-scale="control"][data-symbol-name="back"]::before {
+  background-image:url("./itunes/back.png");
+  background-size:300% 200%;
+  background-position:50% 0%;
+  aspect-ratio:18 / 28;
+}
+.history-controls button:not(:disabled):active  .sf-symbol[data-symbol-scale="control"][data-symbol-name="back"]::before {background-position-x:100%}
+.history-controls .sf-symbol[data-symbol-scale="control"][data-symbol-name="forward"]::before {
+  background-image:url("./itunes/forward.png");
+  background-size:300% 200%;
+  background-position:50% 0%;
+  aspect-ratio:18 / 28;
+}
+.history-controls button:not(:disabled):active  .sf-symbol[data-symbol-scale="control"][data-symbol-name="forward"]::before {background-position-x:100%}
+.album-mini .sf-symbol[data-symbol-scale="control"][data-symbol-name="music"]::before {
+  background-image:url("./itunes/album-placeholder.png");
+  background-size:100% 100%;
+  background-position:0% 0%;
+  aspect-ratio:88 / 88;
+}
+:is(.music-library,.titlebar) .sf-symbol[data-symbol-scale="control"][data-symbol-name="ellipsis"]::before {
+  background-image:url("./itunes/more.png");
+  background-size:400% 100%;
+  background-position:33.3333% 0%;
+  aspect-ratio:64 / 64;
+}
+:is(.music-library,.titlebar) button:not(:disabled):active  .sf-symbol[data-symbol-scale="control"][data-symbol-name="ellipsis"]::before {background-position-x:100%}
+.source-list [data-source="artists"] .sf-symbol[data-symbol-name="music"]::before {
+  background-image:url("./itunes/performer.png");
+}
+.source-list [data-source^="smart:"] .sf-symbol[data-symbol-name="gear"]::before {
+  background-image:url("./itunes/smart-folder.png");
+}
+.source-list .source-group .source-entry[aria-current="page"]::before {content:none}
+:root[data-theme="dark"] :is(.history-controls,.player-transport,.source-catalog,.window-controls,.library-search,.settings-window,.global-search,.source-utilities,.player-output,.classic-volume,.titlebar) .sf-symbol:is([data-symbol-name="next"],[data-symbol-name="previous"],[data-symbol-name="play"],[data-symbol-name="pause"],[data-symbol-name="volume"],[data-symbol-name="muted"],[data-symbol-name="search"],[data-symbol-name="gear"],[data-symbol-name="back"],[data-symbol-name="forward"],[data-symbol-name="folder"],[data-symbol-name="albums"],[data-symbol-name="plus"])::before {
+  background-color:#eee;border-radius:3px;
+}
+.classic-volume input[type=range] {
+  appearance:none; height:22px;border:0;padding:0;
+  background:transparent url("./itunes/volume-track.png") left top / 200% 200% no-repeat;
+}
+.classic-volume input[type=range]::-webkit-slider-thumb {
+  appearance:none;width:21px;height:22px;
+  background:transparent url("./itunes/volume-knob.png") 50% 0 / 300% 100% no-repeat;
+}
+.classic-volume input[type=range]:active::-webkit-slider-thumb {background-position-x:100%}
+}

@@ -1,0 +1,26 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    match /users/{uid}/desktopV2/attachments/{attachmentId} {
+      allow get: if owner(uid);
+      allow create: if owner(uid)
+        && resource == null
+        && attachmentId.matches('^[a-f0-9-]{36}$')
+        && request.resource.size <= 50 * 1024 * 1024
+        && request.resource.contentType == 'application/octet-stream'
+        && request.resource.metadata.owner == uid
+        && request.resource.metadata.sha256.matches('^[a-f0-9]{64}$')
+        && request.resource.metadata.fileName.matches('^' + attachmentId + '\\.[a-z0-9]{1,12}$');
+      // Immutable UUID objects. A retry reads and checks the existing manifest.
+      allow update: if false;
+    }
+    // Explicit account reset can list/delete only this user's own namespace.
+    match /users/{uid}/{path=**} {
+      allow list, delete: if owner(uid);
+    }
+  }
+}

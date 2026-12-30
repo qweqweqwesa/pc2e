@@ -1,0 +1,37 @@
+{
+  "source": "https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg",
+  "originalFont": "SF-Pro-Text-Medium.otf",
+  "originalFontSha256": "d239ef176b8c0c5cd7aaaefc94380d91a157a4a0972b718d9e0fd907bff2f950",
+  "dmgSha256": "968ab3b8b1f92c2d8af61eb0680f5c2224c4e78d59b986bf004502a7fc012918",
+  "addedSymbols": {
+    "recent": {
+      "name": "clock",
+      "codepoint": "0x10042b"
+    },
+    "albums": {
+      "name": "rectangle.stack",
+      "codepoint": "0x1003ed"
+    },
+    "video": {
+      "name": "film",
+      "codepoint": "0x1003b6"
+    },
+    "playlist": {
+      "name": "music.note.list",
+      "codepoint": "0x10046c"
+    },
+    "tag": {
+      "name": "number",
+      "codepoint": "0x1004d7"
+    },
+    "warning": {
+      "name": "exclamationmark.triangle",
+      "codepoint": "0x1001fe"
+    },
+    "photos": {
+      "name": "photo.on.rectangle",
+      "codepoint": "0x1003eb"
+    }
+  },
+  "verification": "Original vendor glyph outlines visually inspected; subset retains original metrics and layout features. Full font archive excluded from delivery."
+}

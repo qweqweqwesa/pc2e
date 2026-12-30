@@ -1,0 +1,254 @@
+@media (forced-colors:none) {
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager) {scrollbar-width:auto;scrollbar-color:auto}
+/* our scrollbars are 15x15 */
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar {
+    width: 15px;
+    height: 15px;
+    
+}
+
+/* we have a single corner piece, used for both enabled and disabled states */
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-corner {
+    background-image: url(./itunes/sb-corner-piece.png);
+    background-position: 15px 0;
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    
+}
+
+/* we do not override the standard WebKit resizer control */
+
+/* our thumb can move 12 pixels into our end-caps */
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-track {
+    margin: -12px;
+    
+}
+
+/* Horizontal Scrollbar Styles */
+
+/* horizontal track background */
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar:horizontal {
+    background-image: url(./itunes/sb-h-track.png);
+    background-repeat: repeat-x;
+    
+}
+
+/* horizontal thumb */
+/* image is 24 pixels wide, with the end-caps comprising 8 pixels on each end */
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-thumb:horizontal {
+    -webkit-border-image: url(./itunes/sb-h-thumb-enabled.png) 0 8 0 8;
+    border-color: transparent;
+    border-width: 0 8px;
+    min-width: 24px;
+    
+}
+
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-thumb:horizontal:active {
+    -webkit-border-image: url(./itunes/sb-h-thumb-pressed.png) 0 8 0 8;
+    
+}
+
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-thumb:horizontal:window-inactive {
+    -webkit-border-image: url(./itunes/sb-h-thumb-disabled.png) 0 8 0 8;
+    
+}
+
+/* horizontal arrows */
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-button:horizontal {
+    width: 26px;
+    
+}
+
+@media (min-resolution: 0.5dppx) {
+	/* horizontal left arrow */
+	/* all images are in a strip in h-apart-left.png, order is disabled/enabled/pressed (aka active) */
+	:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-button:horizontal:decrement {
+		background-image: url(./itunes/sb-h-apart-left.png);
+		background-position: -26px 0;
+		background-size: 104px 15px;
+		background-repeat: no-repeat;
+		
+	}
+}
+
+@media (min-resolution: 1.01dppx) {
+	:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-button:horizontal:decrement {
+		background-image: url(./itunes/sb-h-apart-left@2x.png);
+	}
+}
+
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-button:horizontal:decrement:active {
+    background-position: -52px 0;
+    
+}
+
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-button:horizontal:decrement:window-inactive {
+    background-position: 0 0;
+    
+}
+
+@media (min-resolution: 0.5dppx) {
+	/* horizontal right arrow */
+	/* all images are in a strip in h-apart-right.png, order is disabled/enabled/pressed (aka active) */
+	:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-button:horizontal:increment {
+		background-image: url(./itunes/sb-h-apart-right.png);
+		background-position: -26px 0;
+		background-size: 104px 15px;
+		background-repeat: no-repeat;
+		
+	}
+}
+
+@media (min-resolution: 1.01dppx) {
+	:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-button:horizontal:increment {
+		background-image: url(./itunes/sb-h-apart-right@2x.png);
+	}
+}
+
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-button:horizontal:increment:active {
+    background-position: -52px 0;
+    
+}
+
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-button:horizontal:increment:window-inactive {
+    background-position: 0 0;
+    
+}
+
+/* Vertical Scrollbar Styles */
+
+/* verical track background */
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar:vertical {
+    background-image: url(./itunes/sb-v-track.png);
+    background-repeat: repeat-y;
+    
+}
+
+/* vertical thumb */
+/* image is 24 pixels high, with the end-caps comprising 8 pixels on each end */
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-thumb:vertical {
+    -webkit-border-image: url(./itunes/sb-v-thumb-enabled.png) 8 0 8 0;
+    border-color: transparent;
+    border-width: 8px 0;
+    min-height: 24px;
+    
+}
+
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-thumb:vertical:active {
+    -webkit-border-image: url(./itunes/sb-v-thumb-pressed.png) 8 0 8 0;
+    
+}
+
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-thumb:vertical:window-inactive {
+    -webkit-border-image: url(./itunes/sb-v-thumb-disabled.png) 8 0 8 0;
+    
+}
+
+/* vertical arrows */
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-button:vertical {
+    height: 26px;
+    
+}
+
+@media (min-resolution: 0.5dppx) {
+	/* vertical up arrow */
+	/* all images are in a strip in v-apart-top.png, order is disabled/enabled/pressed (aka active) */
+	:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-button:vertical:decrement {
+		background-image: url(./itunes/sb-v-apart-top.png);
+		background-position: -15px 0;
+		background-repeat: no-repeat;
+		background-size: 60px 26px;
+		
+	}
+}
+
+@media (min-resolution: 1.01dppx) {
+	/* all images are in a strip in v-apart-top.png, order is disabled/enabled/pressed (aka active) */
+	:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-button:vertical:decrement {
+		background-image: url(./itunes/sb-v-apart-top@2x.png);
+	}
+}
+
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-button:vertical:decrement:active {
+    background-position: -30px 0;
+    
+}
+
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-button:vertical:decrement:window-inactive {
+    background-position: 0 0;
+    
+}
+
+@media (min-resolution: 0.5dppx) {
+	/* vertical down arrow */
+	/* all images are in a strip in v-apart-bottom.png, order is disabled/enabled/pressed (aka active) */
+	:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-button:vertical:increment {
+		background-image: url(./itunes/sb-v-apart-bottom.png);
+		background-position: -15px 0;
+		background-repeat: no-repeat;
+		background-size: 60px 26px;
+		
+	}
+}
+
+@media (min-resolution: 1.01dppx) {
+	:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-button:vertical:increment {
+		background-image: url(./itunes/sb-v-apart-bottom@2x.png);
+	}
+}
+
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-button:vertical:increment:active {
+    background-position: -30px 0;
+    
+}
+
+:root[data-theme="light"] .desktop-shell[data-library-shell="classic"] :is(.sidebar,.archive-home,.note-list,.track-list,.settings-content,.queue-scroll,.module-manager)::-webkit-scrollbar-button:vertical:increment:window-inactive {
+    background-position: 0 0;
+    
+}
+
+/* Forced Scrollbar Mode Styles */
+
+.single::-webkit-scrollbar-button:start:decrement,
+.single::-webkit-scrollbar-button:end:increment {
+    display: block;
+    
+}
+
+.single::-webkit-scrollbar-button:start:increment,
+.single::-webkit-scrollbar-button:end:decrement {
+    display: none;
+    
+}
+
+.double-end::-webkit-scrollbar-button:start {
+    display: none;
+    
+}
+
+.double-end::-webkit-scrollbar-button:end {
+    display: block;
+    
+}
+
+.double-start::-webkit-scrollbar-button:start {
+    display: block;
+    
+}
+
+.double-start::-webkit-scrollbar-button:end {
+    display: none;
+    
+}
+
+.double-both::-webkit-scrollbar-button {
+    display: block;
+    
+}
+
+.none::-webkit-scrollbar-button {
+    display: none;
+    
+}
+
+}
