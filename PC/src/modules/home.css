@@ -1,7 +1,0 @@
-.home-settings{height:100%;overflow:auto}
-.home-settings .module-manager{min-width:0;max-width:720px;margin:auto;max-height:none;padding:24px}
-.home-settings .module-line{padding:9px;border-bottom:1px solid #8899aa28}
-.home-settings .module-manager h3{margin-top:10px}
-.home-start{height:100vh;padding-top:32px;box-sizing:border-box}
-.home-start .archive-home{height:100%}
-.home-retry{position:fixed;top:5px;right:14px;display:flex;gap:12px;color:inherit}
