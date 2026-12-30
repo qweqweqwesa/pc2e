@@ -1,0 +1,11 @@
+{
+  "id":"daily-kit",
+  "version":1,
+  "title":"하루 기록",
+  "icon":"☀️",
+  "items":[
+    {"id":"plan","title":"오늘 할 일 정하기","check":true},
+    {"id":"focus","title":"집중한 횟수","counter":true,"text":"한 번 마칠 때마다 ＋를 누르세요. 기록은 이 기기에 남습니다."},
+    {"id":"tidy","title":"책상 정리하기","check":true}
+  ]
+}
